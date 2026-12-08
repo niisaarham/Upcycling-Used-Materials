@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Bahasa Inggris Kelas 9 - Upcycling Used Materials</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            eco: {
+              dark: '#0f4c3a',
+              primary: '#167956',
+              leaf: '#2ea043',
+              mint: '#e8f7ee',
+              cream: '#fdfbf5',
+              wood: '#9a6332',
+              woodLight: '#f4ebe1',
+              sun: '#facc15',
+              sunDark: '#eab308',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fdfbf5;
+      background-image: radial-gradient(#d1e7dd 1px, transparent 1px);
+      background-size: 24px 24px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input, textarea, select {
+      user-select: text;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .btn-3d {
+      transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 5px 0 rgba(15, 76, 58, 0.25);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(15, 76, 58, 0.25);
+    }
+    .card-eco {
+      background: #ffffff;
+      border: 2px solid #d1e7dd;
+      box-shadow: 0 8px 20px -4px rgba(15, 76, 58, 0.08);
+    }
+    .wood-frame {
+      background: #f5ece2;
+      border: 4px solid #b57c48;
+      box-shadow: inset 0 2px 6px rgba(154, 99, 50, 0.15), 0 8px 18px rgba(154, 99, 50, 0.12);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    /* Custom scrollbar for PID screens */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e8f7ee;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2ea043;
+      border-radius: 9999px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      #reflection-certificate { box-shadow: none !important; border: 3px solid #167956 !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL NOTIFICATION / TOAST ==================== -->
+  <div id="toast-box" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-eco-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-eco-sun flex items-center gap-3 animate-pop">
+    <span id="toast-icon" class="text-2xl">🌱</span>
+    <p id="toast-msg" class="font-semibold text-sm sm:text-base leading-snug"></p>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR (SHOWN AFTER LOGIN) ==================== -->
+  <header id="app-header" class="hidden sticky top-0 z-40 bg-eco-dark text-white shadow-lg border-b-4 border-eco-sun no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('materi')">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-eco-sun text-eco-dark flex items-center justify-center font-display font-bold text-xl shadow">
+          ♻️
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base sm:text-lg tracking-wide text-eco-sun">UPCYCLING MPI</span>
+            <span class="hidden md:inline-block text-xs bg-eco-primary px-2 py-0.5 rounded-full font-bold">Kelas IX • Sem 2</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-emerald-200 leading-tight">Turn Trash into Treasure!</p>
+        </div>
+      </div>
+
+      <!-- Navigation Pills (Touch-friendly for PID) -->
+      <nav class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto py-1">
+        <button onclick="navigateTo('identitas')" data-nav="identitas" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+          👩‍🏫 <span>Identitas</span>
+        </button>
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-eco-sun text-eco-dark shadow">
+          📖 <span>Materi</span>
+        </button>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+          🎮 <span>Game Edukasi</span>
+        </button>
+        <button onclick="navigateTo('latihan')" data-nav="latihan" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+          📝 <span>Soal Latihan</span>
+        </button>
+        <button onclick="navigateTo('refleksi')" data-nav="refleksi" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+          🌟 <span>Refleksi</span>
+        </button>
+      </nav>
+
+      <!-- Student Badge & Sound Toggle -->
+      <div class="order-2 lg:order-3 flex items-center gap-2">
+        <button id="sound-toggle-btn" onclick="toggleSound()" title="Suara Efek" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-lg transition">
+          🔊
+        </button>
+        <div class="bg-eco-primary/90 border border-emerald-400/40 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-base">🎓</span>
+          <div class="text-xs leading-tight">
+            <p id="header-student-name" class="font-bold text-white truncate max-w-[110px] sm:max-w-[150px]">Siswa</p>
+            <p id="header-student-absen" class="text-eco-sun font-semibold">Absen: -</p>
+          </div>
+        </div>
+        <button onclick="logoutStudent()" title="Ganti Siswa / Keluar" class="px-2.5 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-bold transition">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+    <!-- =========================================================
+         1. HALAMAN LOGIN (GERBANG MASUK SISWA)
+         ========================================================= -->
+    <section id="view-login" class="min-h-[82vh] flex items-center justify-center animate-pop">
+      <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border-4 border-eco-dark bg-white">
+        <!-- Left Hero Illustration Panel -->
+        <div class="lg:col-span-6 bg-gradient-to-br from-eco-dark via-eco-primary to-eco-leaf text-white p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-white/10 pointer-events-none"></div>
+          <div class="absolute -left-8 top-16 w-28 h-28 rounded-full bg-eco-sun/20 pointer-events-none"></div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-eco-sun mb-4">
+              <span>🏫 SMPN 1 KELUMPANG BARAT</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight tracking-tight">
+              UPCYCLING<br />
+              <span class="text-eco-sun">USED MATERIALS</span>
+            </h1>
+            <p class="mt-3 text-base sm:text-lg font-semibold text-emerald-100 bg-eco-dark/40 inline-block px-4 py-1.5 rounded-xl border border-emerald-300/30">
+              “Turn Trash into Treasure!” • Ubah Barang Bekas Menjadi Karya Bernilai
+            </p>
+          </div>
+
+          <!-- Custom Eco SVG Showcase -->
+          <div class="my-6 flex items-center justify-center animate-float">
+            <svg viewBox="0 0 360 175" class="w-full max-w-sm drop-shadow-lg">
+              <!-- Plastic Bottle -->
+              <g transform="translate(20, 25)">
+                <rect x="28" y="0" width="24" height="12" rx="3" fill="#38bdf8"/>
+                <path d="M22 14 L58 14 L64 34 L64 112 Q64 122 54 122 L26 122 Q16 122 16 112 L16 34 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                <rect x="18" y="52" width="44" height="32" fill="#0ea5e9" opacity="0.45"/>
+                <text x="40" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#0c4a6e">BOTTLE</text>
+              </g>
+              <!-- Arrow -->
+              <g transform="translate(115, 70)">
+                <path d="M5 18 L52 18 L52 6 L78 26 L52 46 L52 34 L5 34 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+                <text x="38" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#fef08a">UPCYCLE!</text>
+              </g>
+              <!-- Cute Cat Hanging Planter -->
+              <g transform="translate(215, 12)">
+                <!-- Hanging ropes -->
+                <line x1="65" y1="2" x2="32" y2="55" stroke="#d97706" stroke-width="3"/>
+                <line x1="65" y1="2" x2="98" y2="55" stroke="#d97706" stroke-width="3"/>
+                <circle cx="65" cy="4" r="5" fill="#facc15"/>
+                <!-- Plant leaves -->
+                <ellipse cx="48" cy="48" rx="18" ry="10" transform="rotate(-25 48 48)" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+                <ellipse cx="82" cy="48" rx="18" ry="10" transform="rotate(25 82 48)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                <ellipse cx="65" cy="40" rx="12" ry="18" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+                <!-- Pot Body with Cat Ears -->
+                <path d="M25 60 L35 42 L48 58 L82 58 L95 42 L105 60 L102 122 Q102 134 90 134 L40 134 Q28 134 28 122 Z" fill="#ffffff" stroke="#0f4c3a" stroke-width="3"/>
+                <!-- Cat Face -->
+                <circle cx="50" cy="86" r="4" fill="#1e293b"/>
+                <circle cx="80" cy="86" r="4" fill="#1e293b"/>
+                <polygon points="65,92 60,98 70,98" fill="#fb7185"/>
+                <path d="M58 103 Q65 109 72 103" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="42" cy="95" r="5" fill="#fda4af" opacity="0.7"/>
+                <circle cx="88" cy="95" r="5" fill="#fda4af" opacity="0.7"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="text-xs sm:text-sm text-emerald-100 flex items-center justify-between border-t border-white/20 pt-3">
+            <span>📘 Bahasa Inggris Kelas IX (Semester 2)</span>
+            <span>👩‍🏫 Ibu Hairunnisa</span>
+          </div>
+        </div>
+
+        <!-- Right Login Form Panel -->
+        <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center bg-eco-cream">
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-eco-mint text-eco-primary font-bold text-xs uppercase tracking-wider mb-2">
+              Gerbang Masuk Pembelajaran
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-eco-dark">Selamat Datang, Siswa Hebat! 👋</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              Masukkan <strong>Nama Lengkap</strong> dan <strong>Nomor Absen</strong> kamu sebelum memulai belajar & bermain.
+            </p>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+            <div>
+              <label for="input-nama" class="block text-sm font-bold text-eco-dark mb-1.5">
+                Nama Lengkap Siswa <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🧑‍🎓</span>
+                <input
+                  type="text"
+                  id="input-nama"
+                  placeholder="Contoh: Ahmad Fauzan"
+                  required
+                  class="w-full pl-12 pr-4 py-3.5 text-base sm:text-lg font-semibold rounded-2xl border-2 border-emerald-300 bg-white focus:outline-none focus:border-eco-primary focus:ring-4 focus:ring-emerald-200 transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="input-absen" class="block text-sm font-bold text-eco-dark mb-1.5">
+                Nomor Absen <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔢</span>
+                <input
+                  type="number"
+                  id="input-absen"
+                  min="1"
+                  max="60"
+                  placeholder="Contoh: 12"
+                  required
+                  class="w-full pl-12 pr-4 py-3.5 text-base sm:text-lg font-semibold rounded-2xl border-2 border-emerald-300 bg-white focus:outline-none focus:border-eco-primary focus:ring-4 focus:ring-emerald-200 transition"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 px-6 rounded-2xl bg-eco-primary hover:bg-eco-dark text-white font-display font-bold text-lg sm:text-xl tracking-wide btn-3d flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Mulai Belajar Sekarang</span>
+              <span class="text-2xl">🚀</span>
+            </button>
+          </form>
+
+          <!-- Quick Demo Login for PID Teacher Demo -->
+          <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+            <span>Mode presentasi kelas (PID)?</span>
+            <button
+              type="button"
+              onclick="quickDemoLogin()"
+              class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition"
+            >
+              ⚡ Masuk Cepat (Kelas IX-A)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. HALAMAN IDENTITAS (PROFIL PENGAJAR & INFO PEMBELAJARAN)
+         ========================================================= -->
+    <section id="view-identitas" class="hidden space-y-6 animate-pop">
+      <div class="bg-gradient-to-r from-eco-dark to-eco-primary text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="inline-block bg-eco-sun text-eco-dark font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            Identitas Media Pembelajaran Interaktif
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-display font-bold">Profil Pengajar & Informasi Modul</h2>
+          <p class="text-emerald-100 mt-1 text-sm sm:text-base">Kurikulum Merdeka • Bahasa Inggris Kelas IX Semester 2</p>
+        </div>
+        <div class="bg-white/15 backdrop-blur px-5 py-3 rounded-2xl border border-white/25 text-center">
+          <p class="text-xs text-eco-sun font-bold uppercase">Siswa Aktif</p>
+          <p id="id-card-student" class="font-display font-bold text-lg sm:text-xl">-</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Teacher Profile Card -->
+        <div class="lg:col-span-5 card-eco rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden">
+          <div class="w-full h-24 bg-gradient-to-r from-eco-leaf to-eco-primary absolute top-0 left-0"></div>
+          <!-- Hijab Teacher SVG Avatar matching Infographic -->
+          <div class="relative z-10 mt-6 w-32 h-32 rounded-full bg-eco-mint border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 120 120" class="w-28 h-28">
+              <circle cx="60" cy="60" r="56" fill="#e8f7ee"/>
+              <!-- Hijab -->
+              <path d="M26 62 C26 32, 94 32, 94 62 L98 112 L22 112 Z" fill="#f8fafc" stroke="#0f4c3a" stroke-width="2.5"/>
+              <!-- Face -->
+              <ellipse cx="60" cy="60" rx="22" ry="25" fill="#fde6d2"/>
+              <!-- Inner Hijab -->
+              <path d="M38 56 C38 38, 82 38, 82 56" fill="none" stroke="#167956" stroke-width="4"/>
+              <!-- Eyes & Smile -->
+              <circle cx="52" cy="58" r="2.5" fill="#1e293b"/>
+              <circle cx="68" cy="58" r="2.5" fill="#1e293b"/>
+              <path d="M54 68 Q60 74 66 68" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Blazer -->
+              <path d="M28 112 L36 88 L60 98 L84 88 L92 112 Z" fill="#167956"/>
+            </svg>
+          </div>
+
+          <h3 class="mt-4 text-2xl font-display font-bold text-eco-dark">Hairunnisa</h3>
+          <p class="text-eco-primary font-bold text-sm sm:text-base">Guru Mata Pelajaran Bahasa Inggris</p>
+          <div class="mt-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm">
+            <span>🏫</span>
+            <span>SMPN 1 Kelumpang Barat</span>
+          </div>
+
+          <div class="w-full mt-6 pt-5 border-t border-slate-200 grid grid-cols-2 gap-3 text-left text-xs sm:text-sm">
+            <div class="bg-eco-cream p-3 rounded-2xl border border-emerald-100">
+              <span class="text-slate-500 block">Mata Pelajaran</span>
+              <strong class="text-eco-dark font-bold">Bahasa Inggris</strong>
+            </div>
+            <div class="bg-eco-cream p-3 rounded-2xl border border-emerald-100">
+              <span class="text-slate-500 block">Kelas / Semester</span>
+              <strong class="text-eco-dark font-bold">IX (Sembilan) / 2</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Objectives & Topic Overview -->
+        <div class="lg:col-span-7 card-eco rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-11 h-11 rounded-2xl bg-eco-sun text-eco-dark flex items-center justify-center text-2xl shadow">🎯</span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-display font-bold text-eco-dark">Materi Pokok & Tujuan Pembelajaran</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Topik: <strong>Upcycling Used Materials (Turn Trash into Treasure!)</strong></p>
+              </div>
+            </div>
+
+            <div class="space-y-3 mt-4">
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-eco-mint/70 border border-emerald-200">
+                <span class="w-7 h-7 rounded-full bg-eco-primary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <p class="text-sm sm:text-base text-slate-700">Memahami pengertian <strong>Upcycling</strong> dan manfaatnya bagi kelestarian lingkungan (<em>Reduce waste, Save resources, Be creative, Protect the environment</em>).</p>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-eco-mint/70 border border-emerald-200">
+                <span class="w-7 h-7 rounded-full bg-eco-primary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <p class="text-sm sm:text-base text-slate-700">Menguasai kosakata Bahasa Inggris (<em>English Toolkit</em>) yang berkaitan dengan bahan bekas (<em>used materials</em>) dan produk daur ulang bernilai guna.</p>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-eco-mint/70 border border-emerald-200">
+                <span class="w-7 h-7 rounded-full bg-eco-primary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <p class="text-sm sm:text-base text-slate-700">Mengidentifikasi unsur kebahasaan <strong>Procedure Text</strong> berupa <em>Imperative Verbs</em> (kata perintah) dan <em>Sequence Connectors</em> (penanda urutan).</p>
+              </div>
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-eco-mint/70 border border-emerald-200">
+                <span class="w-7 h-7 rounded-full bg-eco-primary text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <p class="text-sm sm:text-base text-slate-700">Memahami dan menyusun langkah-langkah pembuatan produk upcycling sederhana (<em>How to Make a Bottle Planter</em>).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <span class="text-xs sm:text-sm text-slate-500">Siap mengeksplorasi materi interaktif?</span>
+            <button onclick="navigateTo('materi')" class="px-6 py-3 rounded-2xl bg-eco-primary hover:bg-eco-dark text-white font-display font-bold text-base btn-3d flex items-center gap-2">
+              <span>Buka Materi Pelajaran</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. HALAMAN MATERI INTERAKTIF (SESUAI INFOGRAFIK)
+         ========================================================= -->
+    <section id="view-materi" class="hidden space-y-6 animate-pop">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-eco-dark via-eco-primary to-eco-leaf text-white rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-eco-sun text-eco-dark font-bold text-xs px-3 py-1 rounded-full mb-2">
+            <span>🔊 KLIK IKON SPEAKER UNTUK MENDENGAR PELAFALAN INGGRIS</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-display font-bold">UPCYCLING USED MATERIALS</h2>
+          <p class="text-emerald-100 text-sm sm:text-base mt-1">Turn Trash into Treasure! • Ubah Barang Bekas Menjadi Karya Bernilai</p>
+        </div>
+        <button onclick="speakEnglish('Upcycling Used Materials. Turn Trash into Treasure!')" class="px-5 py-3 rounded-2xl bg-white text-eco-dark hover:bg-eco-sun font-bold text-sm sm:text-base shadow-md flex items-center gap-2 transition shrink-0">
+          <span class="text-xl">🔊</span>
+          <span>Dengarkan Judul</span>
+        </button>
+      </div>
+
+      <!-- Sub-Navigation Tabs for Materi (PID Friendly) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+        <button onclick="switchMateriTab('def')" data-mtab="def" class="mtab-btn p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-eco-dark text-white shadow-md transition flex items-center justify-center gap-2">
+          <span>💡</span> <span>1. Definition & Why</span>
+        </button>
+        <button onclick="switchMateriTab('transform')" data-mtab="transform" class="mtab-btn p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint transition flex items-center justify-center gap-2">
+          <span>🔄</span> <span>2. Material → Product</span>
+        </button>
+        <button onclick="switchMateriTab('vocab')" data-mtab="vocab" class="mtab-btn p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint transition flex items-center justify-center gap-2">
+          <span>📚</span> <span>3. English Toolkit</span>
+        </button>
+        <button onclick="switchMateriTab('grammar')" data-mtab="grammar" class="mtab-btn p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint transition flex items-center justify-center gap-2">
+          <span>⚙️</span> <span>4. Procedure Language</span>
+        </button>
+        <button onclick="switchMateriTab('procedure')" data-mtab="procedure" class="mtab-btn col-span-2 sm:col-span-1 p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint transition flex items-center justify-center gap-2">
+          <span>🪴</span> <span>5. Mini Procedure</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: DEFINITION & WHY UPCYCLE -->
+      <div id="mtab-content-def" class="mtab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 animate-pop">
+        <!-- Definition Card -->
+        <div class="lg:col-span-5 card-eco rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-white to-eco-mint/40">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-eco-dark text-white px-4 py-1.5 rounded-full font-display font-bold text-base mb-5">
+              <span>💡</span> <span>DEFINITION</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border-2 border-emerald-200 shadow-sm">
+              <p class="text-lg sm:text-xl font-bold text-eco-dark leading-relaxed">
+                “Upcycling is transforming used or unwanted materials into new products with higher value or a new purpose.”
+              </p>
+              <button onclick="speakEnglish('Upcycling is transforming used or unwanted materials into new products with higher value or a new purpose.')" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-eco-sun hover:bg-eco-sunDark text-eco-dark font-bold text-sm transition">
+                <span>🔊</span> <span>Listen Pronunciation</span>
+              </button>
+            </div>
+            <div class="mt-5 p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300">
+              <span class="text-xs font-bold uppercase text-amber-800 block mb-1">Arti Bahasa Indonesia:</span>
+              <p class="text-base sm:text-lg font-semibold text-slate-800">
+                Mengubah barang bekas atau tidak terpakai menjadi produk baru yang lebih berguna dan bernilai tinggi.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 text-xs text-slate-500 flex items-center gap-2">
+            <span>♻️</span>
+            <span>Berbeda dengan <em>recycling</em> biasa yang menghancurkan bahan, <em>upcycling</em> meningkatkan nilai kreatifnya!</span>
+          </div>
+        </div>
+
+        <!-- Why Upcycle Cards -->
+        <div class="lg:col-span-7 card-eco rounded-3xl p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 bg-pink-600 text-white px-4 py-1.5 rounded-full font-display font-bold text-base mb-5">
+            <span>🌿</span> <span>WHY UPCYCLE? (Mengapa Harus Upcycle?)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Reason 1 -->
+            <div onclick="speakEnglish('Reduce waste')" class="cursor-pointer p-5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 transition flex items-start gap-4 group">
+              <div class="w-14 h-14 rounded-2xl bg-eco-leaf text-white flex items-center justify-center text-3xl shrink-0 shadow group-hover:scale-105 transition">♻️</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display font-bold text-xl text-eco-dark">Reduce waste</h4>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1">Mengurangi sampah.</p>
+              </div>
+            </div>
+            <!-- Reason 2 -->
+            <div onclick="speakEnglish('Save resources')" class="cursor-pointer p-5 rounded-2xl bg-lime-50 hover:bg-lime-100 border-2 border-lime-300 transition flex items-start gap-4 group">
+              <div class="w-14 h-14 rounded-2xl bg-lime-600 text-white flex items-center justify-center text-3xl shrink-0 shadow group-hover:scale-105 transition">🌱</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display font-bold text-xl text-eco-dark">Save resources</h4>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1">Menghemat sumber daya.</p>
+              </div>
+            </div>
+            <!-- Reason 3 -->
+            <div onclick="speakEnglish('Be creative')" class="cursor-pointer p-5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 transition flex items-start gap-4 group">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-3xl shrink-0 shadow group-hover:scale-105 transition">💡</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display font-bold text-xl text-eco-dark">Be creative</h4>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1">Meningkatkan kreativitas.</p>
+              </div>
+            </div>
+            <!-- Reason 4 -->
+            <div onclick="speakEnglish('Protect the environment')" class="cursor-pointer p-5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 transition flex items-start gap-4 group">
+              <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-3xl shrink-0 shadow group-hover:scale-105 transition">🌍</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display font-bold text-xl text-eco-dark">Protect the environment</h4>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1">Menjaga lingkungan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MATERIAL -> NEW PRODUCT -->
+      <div id="mtab-content-transform" class="hidden mtab-panel wood-frame rounded-3xl p-5 sm:p-8 animate-pop">
+        <div class="text-center mb-6">
+          <span class="inline-block bg-eco-dark text-white px-5 py-2 rounded-full font-display font-bold text-lg sm:text-xl shadow">
+            MATERIAL ➡️ NEW PRODUCT
+          </span>
+          <p class="text-amber-950 font-semibold text-sm sm:text-base mt-2">
+            Klik kartu di bawah ini untuk mendengar pelafalan Bahasa Inggris & melihat transformasinya!
+          </p>
+        </div>
+        <div id="material-transform-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated dynamically via JS with crisp custom SVGs -->
+        </div>
+      </div>
+
+      <!-- TAB 3: ENGLISH TOOLKIT (VOCABULARY) -->
+      <div id="mtab-content-vocab" class="hidden mtab-panel card-eco rounded-3xl p-6 sm:p-8 animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="inline-block bg-eco-dark text-eco-sun px-4 py-1.5 rounded-full font-display font-bold text-base">
+              📖 ENGLISH TOOLKIT (VOCABULARY)
+            </span>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Klik setiap kartu kosakata untuk mendengarkan pengucapannya dalam Bahasa Inggris.</p>
+          </div>
+          <button onclick="playAllVocab()" class="px-4 py-2.5 rounded-xl bg-eco-primary hover:bg-eco-dark text-white font-bold text-sm flex items-center gap-2 shadow">
+            <span>🔊</span> <span>Bacakan Semua Kosakata</span>
+          </button>
+        </div>
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 4: LANGUAGE FOR PROCEDURE TEXT -->
+      <div id="mtab-content-grammar" class="hidden mtab-panel space-y-6 animate-pop">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Imperative Verbs -->
+          <div class="card-eco rounded-3xl p-6 sm:p-8 border-t-8 border-t-rose-500">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-3xl">📣</span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-display font-bold text-eco-dark">Imperative Verbs</h3>
+                <p class="text-sm font-bold text-rose-600">Kata Perintah / Kata Kerja Instruksi</p>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm sm:text-base mb-4">
+              Digunakan untuk memberikan instruksi atau langkah kerja secara langsung menggunakan kata kerja bentuk dasar (<em>Verb 1</em>):
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="speakEnglish('Cut')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 font-display font-bold text-lg text-rose-900 flex items-center gap-2">
+                <span>Cut</span> <span class="text-xs font-sans font-normal">(Potong) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Clean')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 font-display font-bold text-lg text-rose-900 flex items-center gap-2">
+                <span>Clean</span> <span class="text-xs font-sans font-normal">(Bersihkan) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Glue')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 font-display font-bold text-lg text-rose-900 flex items-center gap-2">
+                <span>Glue</span> <span class="text-xs font-sans font-normal">(Rekatkan) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Paint')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 font-display font-bold text-lg text-rose-900 flex items-center gap-2">
+                <span>Paint</span> <span class="text-xs font-sans font-normal">(Cat) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Decorate')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 font-display font-bold text-lg text-rose-900 flex items-center gap-2">
+                <span>Decorate</span> <span class="text-xs font-sans font-normal">(Hias) 🔊</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sequence Connectors -->
+          <div class="card-eco rounded-3xl p-6 sm:p-8 border-t-8 border-t-amber-500">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-3xl">🪧</span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-display font-bold text-eco-dark">Sequence Connectors</h3>
+                <p class="text-sm font-bold text-amber-700">Penanda Urutan Langkah</p>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm sm:text-base mb-4">
+              Digunakan untuk menunjukkan urutan waktu dari langkah pertama hingga langkah terakhir agar mudah diikuti:
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="speakEnglish('First')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 font-display font-bold text-lg text-amber-900 flex items-center gap-2">
+                <span>First</span> <span class="text-xs font-sans font-normal">(Pertama) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Next')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 font-display font-bold text-lg text-amber-900 flex items-center gap-2">
+                <span>Next</span> <span class="text-xs font-sans font-normal">(Berikutnya) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Then')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 font-display font-bold text-lg text-amber-900 flex items-center gap-2">
+                <span>Then</span> <span class="text-xs font-sans font-normal">(Kemudian) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('After that')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 font-display font-bold text-lg text-amber-900 flex items-center gap-2">
+                <span>After that</span> <span class="text-xs font-sans font-normal">(Setelah itu) 🔊</span>
+              </button>
+              <button onclick="speakEnglish('Finally')" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 font-display font-bold text-lg text-amber-900 flex items-center gap-2">
+                <span>Finally</span> <span class="text-xs font-sans font-normal">(Akhirnya) 🔊</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Example Sentence Box from Infographic -->
+        <div class="bg-eco-dark text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-eco-sun">💬 Contoh Kalimat Procedure Text (Infografik)</span>
+            <p class="text-xl sm:text-2xl font-display font-bold mt-2 leading-relaxed">
+              “<span class="text-eco-sun underline">First</span>, <span class="text-rose-300 font-extrabold">clean</span> the bottle. <span class="text-eco-sun underline">Next</span>, <span class="text-rose-300 font-extrabold">cut</span> it carefully. <span class="text-eco-sun underline">Finally</span>, <span class="text-rose-300 font-extrabold">add</span> a plant.”
+            </p>
+            <p class="text-xs sm:text-sm text-emerald-200 mt-2">
+              Kuning bergaris bawah = <strong>Sequence Connectors</strong> | Merah muda tebal = <strong>Imperative Verbs</strong>
+            </p>
+          </div>
+          <button onclick="speakEnglish('First, clean the bottle. Next, cut it carefully. Finally, add a plant.')" class="px-6 py-3.5 rounded-2xl bg-eco-sun hover:bg-eco-sunDark text-eco-dark font-display font-bold text-base shrink-0 btn-3d flex items-center gap-2">
+            <span class="text-xl">🔊</span>
+            <span>Dengarkan Kalimat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 5: MINI PROCEDURE & CHALLENGE -->
+      <div id="mtab-content-procedure" class="hidden mtab-panel space-y-6 animate-pop">
+        <div class="card-eco rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <span class="inline-flex items-center gap-2 bg-eco-dark text-white px-4 py-1.5 rounded-full font-display font-bold text-base">
+                <span>✂️</span> <span>MINI PROCEDURE: HOW TO MAKE A BOTTLE PLANTER</span>
+              </span>
+              <p class="text-slate-600 text-sm sm:text-base mt-2">Klik setiap langkah (1–5) untuk melihat detail instruksi dan mendengarkan cara membacanya!</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <!-- Tools & Materials -->
+              <div class="bg-amber-50 border-2 border-amber-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm">
+                <strong class="text-amber-900 block">🌱 Tools & Materials:</strong>
+                <span class="text-slate-700 font-semibold">Plastic bottle, scissors, paint, soil, plant.</span>
+              </div>
+              <!-- Safety Warning -->
+              <div class="bg-rose-50 border-2 border-rose-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm">
+                <strong class="text-rose-700 block">⚠️ Safety Tip:</strong>
+                <span class="text-slate-700 font-semibold">Ask an adult for help when cutting.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Interactive Step Cards -->
+          <div id="procedure-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Challenge Corner -->
+        <div class="bg-gradient-to-r from-amber-400 via-eco-sun to-amber-300 rounded-3xl p-6 sm:p-7 border-4 border-amber-700/30 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="inline-block bg-amber-900 text-white font-display font-bold text-sm px-4 py-1 rounded-full mb-2">
+              🎯 CHALLENGE!
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-display font-bold text-amber-950">What can YOU create from waste?</h3>
+            <p class="text-amber-900 font-semibold text-sm sm:text-base mt-1">Inspirasi karya upcycling lainnya yang bisa kamu buat di rumah:</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 w-full lg:w-auto">
+            <div onclick="speakEnglish('Phone Stand')" class="cursor-pointer bg-white/95 hover:bg-white p-3.5 rounded-2xl text-center shadow border-2 border-amber-600/20">
+              <div class="text-3xl mb-1">📱</div>
+              <p class="font-display font-bold text-sm sm:text-base text-eco-dark">Phone Stand</p>
+              <p class="text-xs text-slate-600">(Dudukan HP)</p>
+            </div>
+            <div onclick="speakEnglish('Pouch')" class="cursor-pointer bg-white/95 hover:bg-white p-3.5 rounded-2xl text-center shadow border-2 border-amber-600/20">
+              <div class="text-3xl mb-1">👛</div>
+              <p class="font-display font-bold text-sm sm:text-base text-eco-dark">Pouch</p>
+              <p class="text-xs text-slate-600">(Dompet Kecil)</p>
+            </div>
+            <div onclick="speakEnglish('Pen Organizer')" class="cursor-pointer bg-white/95 hover:bg-white p-3.5 rounded-2xl text-center shadow border-2 border-amber-600/20">
+              <div class="text-3xl mb-1">🖊️</div>
+              <p class="font-display font-bold text-sm sm:text-base text-eco-dark">Pen Organizer</p>
+              <p class="text-xs text-slate-600">(Organizer Alat Tulis)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. HALAMAN GAME EDUKATIF (1 PLAYER & 2 PLAYERS SPLIT-SCREEN PID)
+         ========================================================= -->
+    <section id="view-game" class="hidden space-y-5 animate-pop">
+      <!-- Game Hub Header & 1P/2P Mode Toggle -->
+      <div class="bg-eco-dark text-white rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-eco-sun text-eco-dark font-bold text-xs px-3 py-1 rounded-full uppercase mb-1">
+            Interactive Game Arena • Ramah Layar PID
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold">Arena Game Edukatif Upcycling 🎮</h2>
+          <p class="text-emerald-200 text-xs sm:text-sm">Pilih mode bermain solo atau duel 2 pemain sekaligus pada layar sentuh PID!</p>
+        </div>
+
+        <!-- Mode Selector: 1 Player vs 2 Players Split-Screen -->
+        <div class="bg-white/10 p-1.5 rounded-2xl border border-white/20 flex items-center gap-2">
+          <button id="mode-1p-btn" onclick="setGamePlayerMode(1)" class="px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base bg-eco-sun text-eco-dark shadow transition flex items-center gap-2">
+            <span>👤</span> <span>1 Player (Solo)</span>
+          </button>
+          <button id="mode-2p-btn" onclick="setGamePlayerMode(2)" class="px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base text-white hover:bg-white/10 transition flex items-center gap-2">
+            <span>👥</span> <span>2 Players (PID Split-Screen)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Mini-Games Selector Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectMiniGame('quick')" data-gbtn="quick" class="game-select-btn p-4 rounded-2xl bg-eco-primary text-white border-2 border-eco-dark shadow-md text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl sm:text-3xl">⚡</span>
+            <span class="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">1P / 2P</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg mt-2">1. Adu Cepat</h3>
+          <p class="text-xs opacity-90">Quick Quiz Race</p>
+        </button>
+
+        <button onclick="selectMiniGame('picture')" data-gbtn="picture" class="game-select-btn p-4 rounded-2xl bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl sm:text-3xl">🖼️</span>
+            <span class="text-[11px] font-bold bg-emerald-100 text-eco-primary px-2 py-0.5 rounded-full">1P / 2P</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg mt-2">2. Pilihan Gambar</h3>
+          <p class="text-xs text-slate-500">Picture Match Upcycle</p>
+        </button>
+
+        <button onclick="selectMiniGame('puzzle')" data-gbtn="puzzle" class="game-select-btn p-4 rounded-2xl bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl sm:text-3xl">🧩</span>
+            <span class="text-[11px] font-bold bg-emerald-100 text-eco-primary px-2 py-0.5 rounded-full">1P / 2P</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg mt-2">3. Susun Puzzle</h3>
+          <p class="text-xs text-slate-500">Urutan Langkah & Kata</p>
+        </button>
+
+        <button onclick="selectMiniGame('sort')" data-gbtn="sort" class="game-select-btn p-4 rounded-2xl bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl sm:text-3xl">🗂️</span>
+            <span class="text-[11px] font-bold bg-emerald-100 text-eco-primary px-2 py-0.5 rounded-full">1P / 2P</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg mt-2">4. Pilah Kategori</h3>
+          <p class="text-xs text-slate-500">Trash to Treasure Sort</p>
+        </button>
+      </div>
+
+      <!-- Dynamic Game Stage Container -->
+      <div id="game-stage" class="card-eco rounded-3xl p-4 sm:p-6 min-h-[430px] relative overflow-hidden">
+        <!-- Rendered dynamically by JS Game Engine -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. HALAMAN SOAL LATIHAN (10 PILGAN + 5 ISIAN SINGKAT)
+         ========================================================= -->
+    <section id="view-latihan" class="hidden space-y-6 animate-pop">
+      <div class="bg-gradient-to-r from-eco-dark to-eco-primary text-white rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-eco-sun text-eco-dark font-bold text-xs px-3 py-1 rounded-full uppercase mb-1">
+            Evaluasi Pemahaman Siswa
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold">Soal Latihan: Upcycling Used Materials 📝</h2>
+          <p class="text-emerald-100 text-sm mt-1">Kerjakan 10 soal Pilihan Ganda dan 5 soal Isian Singkat dengan teliti.</p>
+        </div>
+        <div class="bg-white/15 backdrop-blur px-4 py-2.5 rounded-2xl border border-white/25 text-sm">
+          <p class="text-emerald-200 text-xs">Peserta Evaluasi:</p>
+          <p id="quiz-student-info" class="font-bold text-white">-</p>
+        </div>
+      </div>
+
+      <!-- Quiz Result Summary Banner (Hidden until submitted) -->
+      <div id="quiz-result-panel" class="hidden bg-white border-4 border-eco-primary rounded-3xl p-6 sm:p-8 shadow-2xl animate-pop">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div id="quiz-trophy-icon" class="w-20 h-20 rounded-3xl bg-eco-sun text-eco-dark flex items-center justify-center text-5xl shadow-lg">🏆</div>
+            <div>
+              <span id="quiz-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-eco-primary uppercase mb-1">Selesai</span>
+              <h3 class="text-2xl sm:text-3xl font-display font-bold text-eco-dark">Hasil Evaluasi Pembelajaran</h3>
+              <p id="quiz-feedback-msg" class="text-slate-600 text-sm sm:text-base mt-1">Kerja bagus!</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 w-full lg:w-auto text-center">
+            <div class="bg-eco-mint p-4 rounded-2xl border border-emerald-200">
+              <span class="text-xs font-bold text-slate-500 block">Pilgan (10)</span>
+              <strong id="score-mc-display" class="text-2xl font-display font-bold text-eco-primary">0/10</strong>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+              <span class="text-xs font-bold text-slate-500 block">Isian (5)</span>
+              <strong id="score-fill-display" class="text-2xl font-display font-bold text-amber-700">0/5</strong>
+            </div>
+            <div class="bg-eco-dark text-white p-4 rounded-2xl shadow">
+              <span class="text-xs font-bold text-eco-sun block">Nilai Akhir</span>
+              <strong id="score-total-display" class="text-3xl font-display font-bold text-white">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-slate-600">Gulir ke bawah untuk melihat kunci jawaban dan pembahasan setiap nomor.</p>
+          <div class="flex gap-2.5">
+            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition">
+              🔄 Ulangi Latihan
+            </button>
+            <button onclick="navigateTo('refleksi')" class="px-5 py-2.5 rounded-xl bg-eco-primary hover:bg-eco-dark text-white font-bold text-sm transition">
+              Lanjut ke Refleksi ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART A: 10 MULTIPLE CHOICE QUESTIONS -->
+      <div class="card-eco rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-4">
+          <span class="w-10 h-10 rounded-xl bg-eco-primary text-white font-display font-bold text-lg flex items-center justify-center">A</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-display font-bold text-eco-dark">Bagian A: Pilihan Ganda (10 Soal)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Pilihlah satu jawaban yang paling tepat (A, B, C, atau D).</p>
+          </div>
+        </div>
+
+        <div id="mc-questions-container" class="space-y-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- PART B: 5 FILL IN THE BLANKS QUESTIONS -->
+      <div class="card-eco rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-4">
+          <span class="w-10 h-10 rounded-xl bg-amber-500 text-white font-display font-bold text-lg flex items-center justify-center">B</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-display font-bold text-eco-dark">Bagian B: Isian Singkat (5 Soal)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Lengkapilah kalimat berikut dengan kosakata Bahasa Inggris yang tepat sesuai materi.</p>
+          </div>
+        </div>
+
+        <div id="fill-questions-container" class="space-y-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Submit Quiz Action -->
+      <div class="flex justify-center pb-4">
+        <button id="submit-quiz-btn" onclick="submitQuiz()" class="px-8 py-4 rounded-2xl bg-eco-primary hover:bg-eco-dark text-white font-display font-bold text-lg sm:text-xl btn-3d flex items-center gap-3 cursor-pointer">
+          <span>✅ Kumpulkan & Cek Nilai Sekarang</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. HALAMAN REFLEKSI PEMBELAJARAN (STUDENT SELF-REFLECTION)
+         ========================================================= -->
+    <section id="view-refleksi" class="hidden space-y-6 animate-pop">
+      <div class="bg-gradient-to-r from-eco-dark via-eco-primary to-eco-leaf text-white rounded-3xl p-6 sm:p-7 shadow-xl no-print">
+        <span class="inline-block bg-eco-sun text-eco-dark font-bold text-xs px-3 py-1 rounded-full uppercase mb-1">
+          Student Self-Reflection & Eco Commitment
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-display font-bold">Refleksi Pembelajaran & Aksi Nyata 🌟</h2>
+        <p class="text-emerald-100 text-sm sm:text-base mt-1">
+          Renungkan apa yang sudah kamu pelajari hari ini dan buat komitmen proyek upcycling milikmu!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Reflection Interactive Form -->
+        <div class="lg:col-span-6 card-eco rounded-3xl p-6 sm:p-8 space-y-6 no-print">
+          <!-- 1. Understanding Rating -->
+          <div>
+            <label class="block font-display font-bold text-lg text-eco-dark mb-2">
+              1. Seberapa paham kamu dengan materi <em>Upcycling & Procedure Text</em> hari ini?
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="ref-rating-group">
+              <button type="button" onclick="selectRefRating('Sangat Paham 😄')" class="ref-rate-btn p-3 rounded-2xl border-2 border-emerald-200 bg-eco-cream hover:bg-eco-mint text-center transition">
+                <span class="text-2xl block">😄</span>
+                <span class="text-xs font-bold text-eco-dark mt-1 block">Sangat Paham</span>
+              </button>
+              <button type="button" onclick="selectRefRating('Paham 🙂')" class="ref-rate-btn p-3 rounded-2xl border-2 border-emerald-200 bg-eco-cream hover:bg-eco-mint text-center transition">
+                <span class="text-2xl block">🙂</span>
+                <span class="text-xs font-bold text-eco-dark mt-1 block">Paham</span>
+              </button>
+              <button type="button" onclick="selectRefRating('Cukup Paham 🤔')" class="ref-rate-btn p-3 rounded-2xl border-2 border-emerald-200 bg-eco-cream hover:bg-eco-mint text-center transition">
+                <span class="text-2xl block">🤔</span>
+                <span class="text-xs font-bold text-eco-dark mt-1 block">Cukup Paham</span>
+              </button>
+              <button type="button" onclick="selectRefRating('Perlu Belajar Lagi 📚')" class="ref-rate-btn p-3 rounded-2xl border-2 border-emerald-200 bg-eco-cream hover:bg-eco-mint text-center transition">
+                <span class="text-2xl block">📚</span>
+                <span class="text-xs font-bold text-eco-dark mt-1 block">Belajar Lagi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Choose Used Material at Home -->
+          <div>
+            <label class="block font-display font-bold text-lg text-eco-dark mb-2">
+              2. Bahan bekas di rumah yang ingin kamu ubah (<em>What can YOU create from waste?</em>):
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="ref-material-group">
+              <button type="button" onclick="selectRefMaterial('Plastic Bottle (Botol Plastik)')" class="ref-mat-btn p-3 rounded-2xl border-2 border-emerald-200 bg-white hover:bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark transition">
+                🧴 Plastic Bottle
+              </button>
+              <button type="button" onclick="selectRefMaterial('Tin Can (Kaleng Bekas)')" class="ref-mat-btn p-3 rounded-2xl border-2 border-emerald-200 bg-white hover:bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark transition">
+                🥫 Tin Can
+              </button>
+              <button type="button" onclick="selectRefMaterial('Old T-shirt / Denim (Kain Bekas)')" class="ref-mat-btn p-3 rounded-2xl border-2 border-emerald-200 bg-white hover:bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark transition">
+                👖 Old Denim/T-shirt
+              </button>
+              <button type="button" onclick="selectRefMaterial('Cardboard Box (Kardus Bekas)')" class="ref-mat-btn p-3 rounded-2xl border-2 border-emerald-200 bg-white hover:bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark transition">
+                📦 Cardboard Box
+              </button>
+              <button type="button" onclick="selectRefMaterial('Glass Jar (Toples Kaca)')" class="ref-mat-btn p-3 rounded-2xl border-2 border-emerald-200 bg-white hover:bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark transition">
+                🫙 Glass Jar
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Product Idea -->
+          <div>
+            <label for="ref-product-idea" class="block font-display font-bold text-lg text-eco-dark mb-1.5">
+              3. Produk baru apa yang akan kamu buat dari bahan tersebut?
+            </label>
+            <input
+              type="text"
+              id="ref-product-idea"
+              oninput="updateReflectionCard()"
+              placeholder="Contoh: Hanging Planter / Phone Stand / Pencil Holder..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-300 bg-white font-semibold text-sm sm:text-base focus:outline-none focus:border-eco-primary"
+            />
+          </div>
+
+          <!-- 4. Commitment Pillar -->
+          <div>
+            <label class="block font-display font-bold text-lg text-eco-dark mb-2">
+              4. Komitmen menjaga lingkungan pilihanmu:
+            </label>
+            <select id="ref-commitment" onchange="updateReflectionCard()" class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-300 bg-white font-bold text-sm sm:text-base text-eco-dark focus:outline-none focus:border-eco-primary">
+              <option value="Reduce waste (Mengurangi sampah plastik & rumah tangga)">♻️ Reduce waste (Mengurangi sampah)</option>
+              <option value="Save resources (Menghemat sumber daya alam)">🌱 Save resources (Menghemat sumber daya)</option>
+              <option value="Be creative (Berkreasi mengubah barang bekas)">💡 Be creative (Meningkatkan kreativitas)</option>
+              <option value="Protect the environment (Menjaga kelestarian lingkungan)">🌍 Protect the environment (Menjaga lingkungan)</option>
+            </select>
+          </div>
+
+          <!-- 5. Feelings & Message -->
+          <div>
+            <label for="ref-notes" class="block font-display font-bold text-lg text-eco-dark mb-1.5">
+              5. Kesan & pesan belajar Bahasa Inggris hari ini:
+            </label>
+            <textarea
+              id="ref-notes"
+              rows="2"
+              oninput="updateReflectionCard()"
+              placeholder="Tuliskan perasaanmu setelah belajar & bermain game hari ini..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-300 bg-white font-medium text-sm focus:outline-none focus:border-eco-primary"
+            ></textarea>
+          </div>
+
+          <button type="button" onclick="saveReflection()" class="w-full py-3.5 rounded-2xl bg-eco-primary hover:bg-eco-dark text-white font-display font-bold text-lg btn-3d">
+            💾 Simpan & Perbarui Kartu Refleksi
+          </button>
+        </div>
+
+        <!-- Live Eco Certificate / Summary Card -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div id="reflection-certificate" class="bg-gradient-to-br from-white via-eco-cream to-eco-mint border-4 border-eco-dark rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-eco-sun text-eco-dark font-display font-bold text-xs px-4 py-1.5 rounded-bl-2xl shadow">
+              ECO-STUDENT CARD
+            </div>
+
+            <div class="flex items-center gap-3 border-b-2 border-emerald-200 pb-4">
+              <div class="w-12 h-12 rounded-2xl bg-eco-dark text-eco-sun flex items-center justify-center text-2xl">♻️</div>
+              <div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-eco-dark">Kartu Komitmen & Refleksi</h3>
+                <p class="text-xs text-slate-600 font-semibold">SMPN 1 Kelumpang Barat • Bahasa Inggris Kelas IX</p>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 bg-white/90 p-4 rounded-2xl border border-emerald-200">
+              <div>
+                <span class="text-[11px] uppercase font-bold text-slate-400 block">Nama Siswa</span>
+                <strong id="cert-name" class="text-base sm:text-lg font-bold text-eco-dark">-</strong>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-bold text-slate-400 block">Nomor Absen</span>
+                <strong id="cert-absen" class="text-base sm:text-lg font-bold text-eco-primary">-</strong>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-bold text-slate-400 block">Skor Game Edukasi</span>
+                <strong id="cert-game-score" class="text-base font-display font-bold text-amber-600">0 Poin</strong>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-bold text-slate-400 block">Nilai Soal Latihan</span>
+                <strong id="cert-quiz-score" class="text-base font-display font-bold text-eco-leaf">Belum dikerjakan</strong>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-white border border-emerald-200">
+                <span class="text-xs font-bold text-eco-primary block">Tingkat Pemahaman Materi:</span>
+                <p id="cert-rating" class="font-bold text-slate-800 mt-0.5">Sangat Paham 😄</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-emerald-200">
+                <span class="text-xs font-bold text-eco-primary block">Rencana Proyek Upcycling:</span>
+                <p class="font-bold text-slate-800 mt-0.5">
+                  <span id="cert-material">Plastic Bottle (Botol Plastik)</span> ➡️ <span id="cert-idea" class="text-amber-700">Hanging Planter</span>
+                </p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-emerald-200">
+                <span class="text-xs font-bold text-eco-primary block">Komitmen Lingkungan:</span>
+                <p id="cert-commitment" class="font-bold text-slate-800 mt-0.5">Reduce waste (Mengurangi sampah)</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                <span class="text-xs font-bold text-amber-800 block">Kesan Belajar:</span>
+                <p id="cert-notes" class="italic text-slate-700 mt-0.5">“Belajar Bahasa Inggris tentang upcycling sangat seru dan bermanfaat!”</p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-emerald-200 flex items-center justify-between text-xs text-slate-600">
+              <span>Guru Pengampu: <strong>Hairunnisa</strong></span>
+              <span>“Turn Trash into Treasure!” 🌱</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3 no-print">
+            <button onclick="window.print()" class="flex-1 py-3.5 px-5 rounded-2xl bg-eco-dark hover:bg-eco-primary text-white font-display font-bold text-base btn-3d flex items-center justify-center gap-2">
+              <span>🖨️ Cetak / Simpan PDF Kartu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-eco-dark text-emerald-200 text-xs sm:text-sm py-4 px-4 mt-8 border-t-4 border-eco-sun no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>Media Pembelajaran Interaktif Bahasa Inggris Kelas IX • <strong>Hairunnisa, SMPN 1 Kelumpang Barat</strong></p>
+      <p class="text-eco-sun font-semibold">Upcycling Used Materials — Turn Trash into Treasure! ♻️</p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC & GAME ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. STATE MANAGEMENT & AUDIO SYNTHESIZER (WEB AUDIO API + WEB SPEECH API)
+       ========================================================================= */
+    const state = {
+      student: {
+        name: '',
+        absen: ''
+      },
+      soundEnabled: true,
+      currentView: 'login',
+      totalGamePoints: 0,
+      quizScore: null,
+      reflection: {
+        rating: 'Sangat Paham 😄',
+        material: 'Plastic Bottle (Botol Plastik)',
+        idea: 'Hanging Planter',
+        commitment: 'Reduce waste (Mengurangi sampah)',
+        notes: 'Belajar Bahasa Inggris tentang upcycling sangat seru dan bermanfaat!'
+      },
+      game: {
+        playerMode: 1, // 1 = Solo, 2 = 2 Players Split-Screen PID
+        activeMiniGame: 'quick',
+        timerInterval: null
+      }
+    };
+
+    // Web Audio API Sound Effects (No external MP3 dependencies)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.07);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.22);
+          });
+        } else if (type === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.2, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Fallback silently if audio blocked
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playTone('click');
+      showToast(state.soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', state.soundEnabled ? '🔊' : '🔇');
+    }
+
+    // Text-to-Speech (English Pronunciation)
+    function speakEnglish(text) {
+      playTone('click');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast('Browser tidak mendukung fitur suara teks.', '⚠️');
+      }
+    }
+
+    function showToast(msg, icon = '🌱') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(box._timeout);
+      box._timeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    /* =========================================================================
+       2. CURRICULUM DATA (100% ALIGNED WITH INFOGRAPHIC)
+       ========================================================================= */
+    const MATERIAL_TRANSFORMATIONS = [
+      {
+        id: 'bottle',
+        materialEn: 'Plastic Bottle',
+        materialId: 'Botol Plastik',
+        productEn: 'Hanging Planter',
+        productId: 'Pot Gantung',
+        color: 'sky',
+        matSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="31" y="6" width="18" height="8" rx="2" fill="#0284c7"/><path d="M27 16 L53 16 L57 28 L57 70 Q57 75 52 75 L28 75 Q23 75 23 70 L23 28 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><rect x="24" y="38" width="32" height="16" fill="#38bdf8" opacity="0.5"/></svg>`,
+        prodSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><line x1="40" y1="4" x2="22" y2="34" stroke="#b45309" stroke-width="2"/><line x1="40" y1="4" x2="58" y2="34" stroke="#b45309" stroke-width="2"/><ellipse cx="32" cy="28" rx="10" ry="6" fill="#22c55e"/><ellipse cx="48" cy="28" rx="10" ry="6" fill="#16a34a"/><path d="M20 35 L26 25 L33 34 L47 34 L54 25 L60 35 L58 70 Q58 75 52 75 L28 75 Q22 75 22 70 Z" fill="#fff" stroke="#0f4c3a" stroke-width="2.5"/><circle cx="33" cy="50" r="2.2" fill="#1e293b"/><circle cx="47" cy="50" r="2.2" fill="#1e293b"/><path d="M36 56 Q40 60 44 56" fill="none" stroke="#1e293b" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'tincan',
+        materialEn: 'Tin Can',
+        materialId: 'Kaleng Bekas',
+        productEn: 'Pencil Holder',
+        productId: 'Tempat Pensil',
+        color: 'slate',
+        matSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><ellipse cx="40" cy="18" rx="22" ry="7" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><path d="M18 18 L18 64 A22 7 0 0 0 62 64 L62 18" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/><line x1="18" y1="33" x2="62" y2="33" stroke="#94a3b8" stroke-width="2"/><line x1="18" y1="48" x2="62" y2="48" stroke="#94a3b8" stroke-width="2"/></svg>`,
+        prodSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="26" y="10" width="6" height="28" rx="2" fill="#ef4444" transform="rotate(-10 26 10)"/><rect x="37" y="8" width="6" height="30" rx="2" fill="#3b82f6"/><rect x="48" y="11" width="6" height="27" rx="2" fill="#22c55e" transform="rotate(10 48 11)"/><rect x="20" y="34" width="40" height="40" rx="5" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/><circle cx="33" cy="50" r="2.5" fill="#1e293b"/><circle cx="47" cy="50" r="2.5" fill="#1e293b"/><path d="M32 58 Q40 66 48 58" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'denim',
+        materialEn: 'Old T-shirt / Denim',
+        materialId: 'Kaos / Celana Jeans Bekas',
+        productEn: 'Tote Bag',
+        productId: 'Tas Belanja',
+        color: 'indigo',
+        matSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><path d="M24 14 L56 14 L60 68 L44 68 L40 36 L36 68 L20 68 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/><line x1="24" y1="24" x2="56" y2="24" stroke="#93c5fd" stroke-width="2" stroke-dasharray="3,2"/></svg>`,
+        prodSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><path d="M30 30 Q30 12 40 12 Q50 12 50 30" fill="none" stroke="#1e3a8a" stroke-width="3.5"/><rect x="20" y="28" width="40" height="44" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="40" cy="50" r="8" fill="#ffffff"/><circle cx="40" cy="50" r="3.5" fill="#facc15"/></svg>`
+      },
+      {
+        id: 'cardboard',
+        materialEn: 'Cardboard Box',
+        materialId: 'Kardus Bekas',
+        productEn: 'Desk Organizer',
+        productId: 'Organizer Meja',
+        color: 'amber',
+        matSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><polygon points="16,32 40,20 64,32 40,44" fill="#e7c697" stroke="#92400e" stroke-width="2.2"/><polygon points="16,32 40,44 40,68 16,56" fill="#d9a76a" stroke="#92400e" stroke-width="2.2"/><polygon points="64,32 40,44 40,68 64,56" fill="#b47b44" stroke="#92400e" stroke-width="2.2"/></svg>`,
+        prodSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="24" y="16" width="12" height="32" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><rect x="38" y="12" width="14" height="36" fill="#fb7185" stroke="#be123c" stroke-width="2"/><polygon points="16,40 64,40 60,70 20,70" fill="#d9a76a" stroke="#78350f" stroke-width="2.5"/><circle cx="30" cy="55" r="3" fill="#167956"/><circle cx="40" cy="55" r="3" fill="#167956"/><circle cx="50" cy="55" r="3" fill="#167956"/></svg>`
+      },
+      {
+        id: 'glassjar',
+        materialEn: 'Glass Jar',
+        materialId: 'Toples Kaca',
+        productEn: 'Decorative Lamp',
+        productId: 'Lampu Hias',
+        color: 'teal',
+        matSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="28" y="10" width="24" height="8" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="2"/><rect x="22" y="18" width="36" height="52" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><line x1="28" y1="26" x2="28" y2="60" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>`,
+        prodSvg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><path d="M32 14 Q40 4 48 14" fill="none" stroke="#92400e" stroke-width="2.5"/><rect x="24" y="16" width="32" height="6" rx="2" fill="#b45309"/><rect x="20" y="22" width="40" height="50" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/><polygon points="34,38 36,43 41,43 37,46 38,51 34,48 30,51 31,46 27,43 32,43" fill="#f97316"/><polygon points="48,50 49,54 53,54 50,56 51,60 48,58 45,60 46,56 43,54 47,54" fill="#f97316"/></svg>`
+      }
+    ];
+
+    const VOCABULARY_LIST = [
+      { word: 'used materials', meaning: 'bahan bekas', example: 'We collect used materials at home.' },
+      { word: 'waste', meaning: 'limbah / sampah', example: 'Upcycling helps reduce plastic waste.' },
+      { word: 'reuse', meaning: 'menggunakan kembali', example: 'Always reuse glass jars and bottles.' },
+      { word: 'cut', meaning: 'memotong', example: 'Mark and cut the bottle carefully.' },
+      { word: 'glue', meaning: 'merekatkan / mengelem', example: 'Glue the decorations onto the box.' },
+      { word: 'decorate', meaning: 'menghias', example: 'Decorate your planter creatively.' },
+      { word: 'useful', meaning: 'bermanfaat / berguna', example: 'Old cans become useful pencil holders.' },
+      { word: 'sustainable', meaning: 'berkelanjutan', example: 'Upcycling supports a sustainable lifestyle.' }
+    ];
+
+    const PROCEDURE_STEPS = [
+      {
+        step: 1,
+        connector: 'First',
+        titleEn: 'Clean and dry the bottle.',
+        titleId: 'Cuci dan keringkan botol.',
+        icon: '💧',
+        detail: 'Wash the used plastic bottle with clean water and dry it completely before marking.'
+      },
+      {
+        step: 2,
+        connector: 'Next',
+        titleEn: 'Mark and cut carefully.',
+        titleId: 'Beri tanda dan potong dengan hati-hati.',
+        icon: '✂️',
+        detail: 'Draw a line around the bottle and cut it carefully. Ask an adult for help when cutting!'
+      },
+      {
+        step: 3,
+        connector: 'Then',
+        titleEn: 'Make drainage holes.',
+        titleId: 'Buat lubang drainase.',
+        icon: '🕳️',
+        detail: 'Make small holes at the bottom of the bottle so excess water can flow out.'
+      },
+      {
+        step: 4,
+        connector: 'After that',
+        titleEn: 'Decorate your planter.',
+        titleId: 'Hias pot sesuai kreasimu.',
+        icon: '🎨',
+        detail: 'Paint the bottle and draw a cute face or colorful patterns to make it attractive.'
+      },
+      {
+        step: 5,
+        connector: 'Finally',
+        titleEn: 'Add soil and a small plant.',
+        titleId: 'Masukkan tanah dan tanam tanaman kecil.',
+        icon: '🪴',
+        detail: 'Fill the decorated bottle with fertile soil and plant your favorite small green plant.'
+      }
+    ];
+
+    /* =========================================================================
+       3. NAVIGATION & LOGIN LOGIC
+       ========================================================================= */
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+      if (!nama || !absen) {
+        showToast('Harap isi Nama Lengkap dan Nomor Absen!', '⚠️');
+        return;
+      }
+      completeLogin(nama, absen);
+    }
+
+    function quickDemoLogin() {
+      completeLogin('Siswa Kelas IX-A', '01');
+    }
+
+    function completeLogin(nama, absen) {
+      state.student.name = nama;
+      state.student.absen = absen;
+      playTone('win');
+
+      document.getElementById('header-student-name').textContent = nama;
+      document.getElementById('header-student-absen').textContent = `Absen: ${absen}`;
+      document.getElementById('id-card-student').textContent = `${nama} (Absen ${absen})`;
+      document.getElementById('quiz-student-info').textContent = `${nama} • No. Absen: ${absen}`;
+      document.getElementById('cert-name').textContent = nama;
+      document.getElementById('cert-absen').textContent = absen;
+
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('app-header').classList.remove('hidden');
+      navigateTo('materi');
+      showToast(`Selamat belajar, ${nama}!`, '🎉');
+    }
+
+    function logoutStudent() {
+      playTone('click');
+      clearInterval(state.game.timerInterval);
+      document.getElementById('app-header').classList.add('hidden');
+      ['identitas', 'materi', 'game', 'latihan', 'refleksi'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById('view-login').classList.remove('hidden');
+      document.getElementById('input-nama').value = '';
+      document.getElementById('input-absen').value = '';
+    }
+
+    function navigateTo(viewName) {
+      playTone('click');
+      state.currentView = viewName;
+      clearInterval(state.game.timerInterval);
+
+      ['identitas', 'materi', 'game', 'latihan', 'refleksi'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (v === viewName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-eco-sun text-eco-dark shadow';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white';
+        }
+      });
+
+      if (viewName === 'game') {
+        initGameStage();
+      } else if (viewName === 'refleksi') {
+        updateReflectionCard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       4. RENDER MATERI INTERAKTIF
+       ========================================================================= */
+    function switchMateriTab(tabKey) {
+      playTone('click');
+      document.querySelectorAll('.mtab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`mtab-content-${tabKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('.mtab-btn').forEach(btn => {
+        if (btn.dataset.mtab === tabKey) {
+          btn.className = 'mtab-btn p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-eco-dark text-white shadow-md transition flex items-center justify-center gap-2';
+        } else {
+          btn.className = 'mtab-btn p-3.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint transition flex items-center justify-center gap-2';
+        }
+      });
+    }
+
+    function renderMateriComponents() {
+      // 1. Material -> Product Cards
+      const matGrid = document.getElementById('material-transform-grid');
+      matGrid.innerHTML = MATERIAL_TRANSFORMATIONS.map(item => `
+        <div onclick="speakEnglish('${item.materialEn} becomes ${item.productEn}')" class="cursor-pointer bg-white hover:bg-eco-mint/60 rounded-2xl p-4 border-2 border-amber-700/25 shadow-md transition flex flex-col items-center text-center justify-between group">
+          <div class="w-full">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Used Material</span>
+            <h4 class="font-display font-bold text-base sm:text-lg text-eco-dark mt-1">${item.materialEn}</h4>
+            <p class="text-xs text-slate-500 mb-2">(${item.materialId})</p>
+            <div class="py-1 group-hover:scale-105 transition">${item.matSvg}</div>
+          </div>
+
+          <div class="my-2 w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow">⬇️</div>
+
+          <div class="w-full bg-eco-mint/70 rounded-xl p-2.5 border border-emerald-200">
+            <div class="py-1 group-hover:scale-105 transition">${item.prodSvg}</div>
+            <h4 class="font-display font-bold text-base sm:text-lg text-eco-primary mt-1">${item.productEn} 🔊</h4>
+            <p class="text-xs font-semibold text-slate-600">(${item.productId})</p>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. Vocabulary Grid
+      const vocabGrid = document.getElementById('vocab-grid');
+      vocabGrid.innerHTML = VOCABULARY_LIST.map((v, i) => `
+        <div onclick="speakEnglish('${v.word}')" class="cursor-pointer p-4 rounded-2xl bg-eco-cream hover:bg-eco-mint border-2 border-emerald-200 hover:border-eco-primary transition flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-full bg-eco-sun text-eco-dark font-bold text-xs flex items-center justify-center">${i + 1}</span>
+              <span class="text-lg group-hover:scale-125 transition">🔊</span>
+            </div>
+            <h4 class="font-display font-bold text-xl text-eco-dark mt-2">${v.word}</h4>
+            <p class="text-sm font-bold text-eco-primary">= ${v.meaning}</p>
+          </div>
+          <p class="mt-3 pt-2 border-t border-emerald-200/70 text-xs text-slate-600 italic">“${v.example}”</p>
+        </div>
+      `).join('');
+
+      // 3. Mini Procedure Steps
+      const procGrid = document.getElementById('procedure-steps-grid');
+      procGrid.innerHTML = PROCEDURE_STEPS.map(s => `
+        <div onclick="speakEnglish('${s.connector}, ${s.titleEn}')" class="cursor-pointer rounded-2xl bg-eco-cream hover:bg-eco-mint border-2 border-emerald-300 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-full bg-amber-500 text-white font-display font-bold text-lg flex items-center justify-center shadow">${s.step}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-eco-dark text-eco-sun font-bold text-xs">${s.connector}</span>
+            </div>
+            <div class="text-4xl text-center my-3 group-hover:scale-110 transition">${s.icon}</div>
+            <h4 class="font-display font-bold text-base sm:text-lg text-eco-dark leading-snug">${s.titleEn} 🔊</h4>
+            <p class="text-xs font-semibold text-eco-primary mt-1">(${s.titleId})</p>
+          </div>
+          <p class="mt-3 pt-2 border-t border-slate-200 text-xs text-slate-600">${s.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function playAllVocab() {
+      const allWords = VOCABULARY_LIST.map(v => v.word).join('. ');
+      speakEnglish(allWords);
+    }
+
+    /* =========================================================================
+       5. INTERACTIVE GAME ENGINE (1 PLAYER & 2 PLAYERS SPLIT-SCREEN PID)
+       ========================================================================= */
+    const QUICK_QUESTIONS = [
+      { q: 'Apa arti dari "Turn Trash into Treasure"?', opts: ['Ubah barang bekas jadi karya bernilai', 'Buang sampah ke sungai', 'Beli barang plastik baru', 'Bakar sampah di halaman'], ans: 0 },
+      { q: 'Old T-shirt / Denim dapat di-upcycle menjadi...', opts: ['Decorative Lamp', 'Tote Bag', 'Glass Jar', 'Tin Can'], ans: 1 },
+      { q: 'Manakah yang termasuk Imperative Verb (kata perintah)?', opts: ['Finally', 'Plastic', 'Decorate', 'Bottle'], ans: 2 },
+      { q: 'Apa arti kata "sustainable" dalam Bahasa Indonesia?', opts: ['Berbahaya', 'Berkelanjutan', 'Sementara', 'Mahal'], ans: 1 },
+      { q: 'Sequence connector untuk langkah terakhir adalah...', opts: ['First', 'Next', 'Then', 'Finally'], ans: 3 },
+      { q: 'Glass Jar (toples kaca) pada infografik diubah menjadi...', opts: ['Decorative Lamp', 'Tote Bag', 'Desk Organizer', 'Phone Stand'], ans: 0 },
+      { q: 'Pesan keselamatan saat memotong botol plastik adalah...', opts: ['Cut very fast', 'Ask an adult for help', 'Close your eyes', 'Use your teeth'], ans: 1 },
+      { q: 'Tin Can (kaleng bekas) sangat cocok diubah menjadi...', opts: ['Pencil Holder', 'Tote Bag', 'Soil', 'Denim'], ans: 0 }
+    ];
+
+    const PICTURE_QUESTIONS = [
+      { prompt: 'Pilih gambar produk dari "Plastic Bottle"!', targetId: 'bottle', showProduct: true },
+      { prompt: 'Pilih gambar produk dari "Tin Can"!', targetId: 'tincan', showProduct: true },
+      { prompt: 'Pilih gambar produk dari "Old Denim"!', targetId: 'denim', showProduct: true },
+      { prompt: 'Pilih gambar produk dari "Cardboard Box"!', targetId: 'cardboard', showProduct: true },
+      { prompt: 'Pilih gambar produk dari "Glass Jar"!', targetId: 'glassjar', showProduct: true },
+      { prompt: 'Pilih bahan bekas untuk membuat "Tote Bag"!', targetId: 'denim', showProduct: false },
+      { prompt: 'Pilih bahan bekas untuk membuat "Desk Organizer"!', targetId: 'cardboard', showProduct: false },
+      { prompt: 'Pilih bahan bekas untuk membuat "Decorative Lamp"!', targetId: 'glassjar', showProduct: false }
+    ];
+
+    const SORT_ITEMS = [
+      { word: 'Cut', category: 'Imperative Verb' },
+      { word: 'Glue', category: 'Imperative Verb' },
+      { word: 'Decorate', category: 'Imperative Verb' },
+      { word: 'Clean', category: 'Imperative Verb' },
+      { word: 'First', category: 'Sequence Connector' },
+      { word: 'Next', category: 'Sequence Connector' },
+      { word: 'After that', category: 'Sequence Connector' },
+      { word: 'Finally', category: 'Sequence Connector' },
+      { word: 'Plastic Bottle', category: 'Used Material' },
+      { word: 'Cardboard Box', category: 'Used Material' },
+      { word: 'Tin Can', category: 'Used Material' },
+      { word: 'Glass Jar', category: 'Used Material' }
+    ];
+
+    let gameSession = {};
+
+    function setGamePlayerMode(mode) {
+      playTone('click');
+      state.game.playerMode = mode;
+      const btn1 = document.getElementById('mode-1p-btn');
+      const btn2 = document.getElementById('mode-2p-btn');
+      if (mode === 1) {
+        btn1.className = 'px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base bg-eco-sun text-eco-dark shadow transition flex items-center gap-2';
+        btn2.className = 'px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base text-white hover:bg-white/10 transition flex items-center gap-2';
+      } else {
+        btn2.className = 'px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base bg-eco-sun text-eco-dark shadow transition flex items-center gap-2';
+        btn1.className = 'px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base text-white hover:bg-white/10 transition flex items-center gap-2';
+      }
+      initGameStage();
+    }
+
+    function selectMiniGame(gameKey) {
+      playTone('click');
+      state.game.activeMiniGame = gameKey;
+      document.querySelectorAll('.game-select-btn').forEach(btn => {
+        if (btn.dataset.gbtn === gameKey) {
+          btn.className = 'game-select-btn p-4 rounded-2xl bg-eco-primary text-white border-2 border-eco-dark shadow-md text-left transition';
+        } else {
+          btn.className = 'game-select-btn p-4 rounded-2xl bg-white text-eco-dark border-2 border-emerald-200 hover:bg-eco-mint text-left transition';
+        }
+      });
+      initGameStage();
+    }
+
+    function initGameStage() {
+      clearInterval(state.game.timerInterval);
+      const g = state.game.activeMiniGame;
+      if (g === 'quick') startQuickGame();
+      else if (g === 'picture') startPictureGame();
+      else if (g === 'puzzle') startPuzzleGame();
+      else if (g === 'sort') startSortGame();
+    }
+
+    function addGlobalGamePoints(pts) {
+      state.totalGamePoints += pts;
+      document.getElementById('cert-game-score').textContent = `${state.totalGamePoints} Poin`;
+    }
+
+    /* --- MINI-GAME 1: ADU CEPAT (QUICK QUIZ RACE) --- */
+    function startQuickGame() {
+      const shuffled = [...QUICK_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 6);
+      gameSession = {
+        questions: shuffled,
+        index: 0,
+        p1Score: 0,
+        p2Score: 0,
+        locked: false
+      };
+      renderQuickRound();
+    }
+
+    function renderQuickRound() {
+      const stage = document.getElementById('game-stage');
+      const is2P = state.game.playerMode === 2;
+
+      if (gameSession.index >= gameSession.questions.length) {
+        playTone('win');
+        renderGameOverBanner(
+          '⚡ Adu Cepat Selesai!',
+          gameSession.p1Score,
+          gameSession.p2Score,
+          'startQuickGame()'
+        );
+        return;
+      }
+
+      const item = gameSession.questions[gameSession.index];
+      const roundNum = gameSession.index + 1;
+      const totalRounds = gameSession.questions.length;
+
+      if (!is2P) {
+        stage.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-6 animate-pop">
+            <div class="flex items-center justify-between bg-eco-mint px-5 py-3 rounded-2xl border border-emerald-200">
+              <span class="font-display font-bold text-eco-dark">Soal ${roundNum} / ${totalRounds}</span>
+              <span class="font-display font-bold text-xl text-eco-primary">Skor: ${gameSession.p1Score}</span>
+            </div>
+            <div class="bg-eco-dark text-white p-6 rounded-3xl text-center shadow-lg">
+              <h3 class="text-xl sm:text-2xl font-display font-bold">${item.q}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${item.opts.map((opt, idx) => `
+                <button onclick="answerQuick(1, ${idx})" class="p-4 sm:p-5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-emerald-300 hover:border-amber-500 font-bold text-base sm:text-lg text-eco-dark text-left shadow-sm transition btn-3d flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-eco-primary text-white font-display flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // 2 PLAYERS SPLIT-SCREEN PID MODE
+        stage.innerHTML = `
+          <div class="space-y-4 animate-pop">
+            <div class="bg-eco-dark text-white p-4 sm:p-5 rounded-2xl text-center shadow">
+              <span class="text-xs font-bold text-eco-sun uppercase">Ronde ${roundNum} / ${totalRounds} • Siapa Tercepat Menekan Jawaban Benar!</span>
+              <h3 class="text-lg sm:text-2xl font-display font-bold mt-1">${item.q}</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- PLAYER 1 LEFT -->
+              <div class="rounded-3xl bg-sky-50 border-4 border-sky-500 p-4 space-y-3">
+                <div class="flex items-center justify-between bg-sky-600 text-white px-4 py-2 rounded-xl">
+                  <span class="font-display font-bold">🔵 PLAYER 1 (Kiri)</span>
+                  <span class="font-display font-bold text-xl">${gameSession.p1Score} pts</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5">
+                  ${item.opts.map((opt, idx) => `
+                    <button onclick="answerQuick(1, ${idx})" class="p-3.5 rounded-xl bg-white hover:bg-sky-100 border-2 border-sky-300 font-bold text-sm sm:text-base text-slate-800 text-left transition active:scale-95 flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-lg bg-sky-600 text-white font-display flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <!-- PLAYER 2 RIGHT -->
+              <div class="rounded-3xl bg-amber-50 border-4 border-amber-500 p-4 space-y-3">
+                <div class="flex items-center justify-between bg-amber-600 text-white px-4 py-2 rounded-xl">
+                  <span class="font-display font-bold">🟠 PLAYER 2 (Kanan)</span>
+                  <span class="font-display font-bold text-xl">${gameSession.p2Score} pts</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5">
+                  ${item.opts.map((opt, idx) => `
+                    <button onclick="answerQuick(2, ${idx})" class="p-3.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-sm sm:text-base text-slate-800 text-left transition active:scale-95 flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-lg bg-amber-600 text-white font-display flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerQuick(player, optIdx) {
+      if (gameSession.locked) return;
+      const item = gameSession.questions[gameSession.index];
+      if (optIdx === item.ans) {
+        gameSession.locked = true;
+        playTone('correct');
+        if (player === 1) {
+          gameSession.p1Score += 20;
+          addGlobalGamePoints(20);
+          showToast(state.game.playerMode === 2 ? '🔵 Player 1 tercepat & benar! (+20)' : 'Jawaban Benar! (+20)', '⚡');
+        } else {
+          gameSession.p2Score += 20;
+          showToast('🟠 Player 2 tercepat & benar! (+20)', '⚡');
+        }
+        setTimeout(() => {
+          gameSession.index++;
+          gameSession.locked = false;
+          renderQuickRound();
+        }, 650);
+      } else {
+        playTone('wrong');
+        if (player === 1) gameSession.p1Score = Math.max(0, gameSession.p1Score - 5);
+        else gameSession.p2Score = Math.max(0, gameSession.p2Score - 5);
+        showToast(`Player ${player} kurang tepat! (-5)`, '❌');
+      }
+    }
+
+    /* --- MINI-GAME 2: PILIHAN GAMBAR (PICTURE MATCH UPCYCLE) --- */
+    function startPictureGame() {
+      const shuffled = [...PICTURE_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 6);
+      gameSession = {
+        questions: shuffled,
+        index: 0,
+        p1Score: 0,
+        p2Score: 0,
+        locked: false
+      };
+      renderPictureRound();
+    }
+
+    function renderPictureRound() {
+      const stage = document.getElementById('game-stage');
+      const is2P = state.game.playerMode === 2;
+
+      if (gameSession.index >= gameSession.questions.length) {
+        playTone('win');
+        renderGameOverBanner('🖼️ Pilihan Gambar Selesai!', gameSession.p1Score, gameSession.p2Score, 'startPictureGame()');
+        return;
+      }
+
+      const qObj = gameSession.questions[gameSession.index];
+      const correctMat = MATERIAL_TRANSFORMATIONS.find(m => m.id === qObj.targetId);
+      const distractors = MATERIAL_TRANSFORMATIONS.filter(m => m.id !== qObj.targetId)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [correctMat, ...distractors].sort(() => Math.random() - 0.5);
+
+      const renderCards = (player) => choices.map(c => `
+        <button onclick="answerPicture(${player}, '${c.id}')" class="p-3 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-eco-primary shadow-sm transition active:scale-95 flex flex-col items-center text-center">
+          ${qObj.showProduct ? c.prodSvg : c.matSvg}
+          <span class="font-display font-bold text-sm sm:text-base text-eco-dark mt-1.5">${qObj.showProduct ? c.productEn : c.materialEn}</span>
+        </button>
+      `).join('');
+
+      if (!is2P) {
+        stage.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+            <div class="flex items-center justify-between bg-eco-mint px-5 py-3 rounded-2xl">
+              <span class="font-bold text-eco-dark">Ronde ${gameSession.index + 1} / ${gameSession.questions.length}</span>
+              <span class="font-display font-bold text-xl text-eco-primary">Skor: ${gameSession.p1Score}</span>
+            </div>
+            <div class="bg-eco-dark text-white p-5 rounded-2xl text-center">
+              <h3 class="text-xl sm:text-2xl font-display font-bold">${qObj.prompt}</h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              ${renderCards(1)}
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="space-y-4 animate-pop">
+            <div class="bg-eco-dark text-white p-4 rounded-2xl text-center">
+              <span class="text-xs text-eco-sun font-bold">RONDE ${gameSession.index + 1} / ${gameSession.questions.length}</span>
+              <h3 class="text-lg sm:text-2xl font-display font-bold">${qObj.prompt}</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-3xl bg-sky-50 border-4 border-sky-500 p-4 space-y-3">
+                <div class="flex justify-between bg-sky-600 text-white px-4 py-2 rounded-xl font-display font-bold">
+                  <span>🔵 PLAYER 1</span>
+                  <span>${gameSession.p1Score} pts</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">${renderCards(1)}</div>
+              </div>
+              <div class="rounded-3xl bg-amber-50 border-4 border-amber-500 p-4 space-y-3">
+                <div class="flex justify-between bg-amber-600 text-white px-4 py-2 rounded-xl font-display font-bold">
+                  <span>🟠 PLAYER 2</span>
+                  <span>${gameSession.p2Score} pts</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">${renderCards(2)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerPicture(player, chosenId) {
+      if (gameSession.locked) return;
+      const qObj = gameSession.questions[gameSession.index];
+      if (chosenId === qObj.targetId) {
+        gameSession.locked = true;
+        playTone('correct');
+        if (player === 1) {
+          gameSession.p1Score += 20;
+          addGlobalGamePoints(20);
+        } else {
+          gameSession.p2Score += 20;
+        }
+        showToast(`Player ${player} memilih gambar yang tepat! (+20)`, '🖼️');
+        setTimeout(() => {
+          gameSession.index++;
+          gameSession.locked = false;
+          renderPictureRound();
+        }, 600);
+      } else {
+        playTone('wrong');
+        showToast(`Gambar kurang tepat, coba lagi!`, '❌');
+      }
+    }
+
+    /* --- MINI-GAME 3: SUSUN PUZZLE (URUTAN LANGKAH PROCEDURE) --- */
+    function startPuzzleGame() {
+      const scrambled1 = [...PROCEDURE_STEPS].sort(() => Math.random() - 0.5);
+      const scrambled2 = [...PROCEDURE_STEPS].sort(() => Math.random() - 0.5);
+      gameSession = {
+        p1Pool: scrambled1,
+        p1Built: [],
+        p1Done: false,
+        p2Pool: scrambled2,
+        p2Built: [],
+        p2Done: false
+      };
+      renderPuzzleBoard();
+    }
+
+    function renderPuzzleBoard() {
+      const stage = document.getElementById('game-stage');
+      const is2P = state.game.playerMode === 2;
+
+      const buildPlayerColumn = (pNum, colorClass, title) => {
+        const built = pNum === 1 ? gameSession.p1Built : gameSession.p2Built;
+        const pool = pNum === 1 ? gameSession.p1Pool : gameSession.p2Pool;
+        const nextStepNum = built.length + 1;
+
+        return `
+          <div class="rounded-3xl bg-${colorClass}-50 border-4 border-${colorClass}-500 p-4 space-y-3">
+            <div class="flex items-center justify-between bg-${colorClass}-600 text-white px-4 py-2.5 rounded-xl font-display font-bold">
+              <span>${title}</span>
+              <span>Langkah: ${built.length} / 5</span>
+            </div>
+
+            <!-- Constructed Slots -->
+            <div class="space-y-1.5 bg-white p-3 rounded-2xl border border-slate-200 min-h-[185px]">
+              <p class="text-xs font-bold text-slate-400 uppercase">Urutan Tersusun (Step 1 → 5):</p>
+              ${built.map(s => `
+                <div class="p-2 rounded-xl bg-emerald-100 border border-emerald-300 text-xs sm:text-sm font-bold text-eco-dark flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-eco-primary text-white flex items-center justify-center text-xs">${s.step}</span>
+                  <span>${s.connector}, ${s.titleEn}</span>
+                </div>
+              `).join('')}
+              ${built.length < 5 ? `
+                <div class="p-2.5 rounded-xl border-2 border-dashed border-${colorClass}-400 text-xs font-bold text-${colorClass}-700 text-center">
+                  Klik potongan langkah ke-${nextStepNum} di bawah!
+                </div>
+              ` : `
+                <div class="p-3 rounded-xl bg-eco-sun text-eco-dark font-display font-bold text-center">
+                  🎉 SELESAI TERSUSUN SEMPURNA!
+                </div>
+              `}
+            </div>
+
+            <!-- Scrambled Pieces -->
+            <div class="space-y-2">
+              ${pool.map(s => `
+                <button onclick="pickPuzzleStep(${pNum}, ${s.step})" class="w-full p-3 rounded-xl bg-white hover:bg-${colorClass}-100 border-2 border-${colorClass}-300 text-left text-xs sm:text-sm font-bold text-slate-800 shadow-sm transition active:scale-95 flex items-center justify-between">
+                  <span>${s.icon} ${s.connector}, ${s.titleEn}</span>
+                  <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-500">Pilih</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      if (!is2P) {
+        stage.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-4 animate-pop">
+            <div class="bg-eco-dark text-white p-4 rounded-2xl text-center">
+              <h3 class="text-xl font-display font-bold">🧩 Susun Urutan Langkah: How to Make a Bottle Planter</h3>
+              <p class="text-xs text-emerald-200 mt-1">Klik potongan langkah dari urutan ke-1 (First) hingga ke-5 (Finally)!</p>
+            </div>
+            ${buildPlayerColumn(1, 'emerald', '🧑‍🎓 Susunan Langkah Kamu')}
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="space-y-4 animate-pop">
+            <div class="bg-eco-dark text-white p-3.5 rounded-2xl text-center">
+              <h3 class="text-lg sm:text-xl font-display font-bold">🧩 Lomba Susun Puzzle Langkah (2 Players Split-Screen!)</h3>
+              <p class="text-xs text-eco-sun">Siapa yang lebih dulu menyusun urutan Step 1 sampai Step 5 dengan benar?</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${buildPlayerColumn(1, 'sky', '🔵 PLAYER 1')}
+              ${buildPlayerColumn(2, 'amber', '🟠 PLAYER 2')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function pickPuzzleStep(pNum, stepId) {
+      const built = pNum === 1 ? gameSession.p1Built : gameSession.p2Built;
+      const expectedStep = built.length + 1;
+
+      if (stepId === expectedStep) {
+        playTone('correct');
+        const stepObj = PROCEDURE_STEPS.find(s => s.step === stepId);
+        if (pNum === 1) {
+          gameSession.p1Built.push(stepObj);
+          gameSession.p1Pool = gameSession.p1Pool.filter(s => s.step !== stepId);
+          if (gameSession.p1Built.length === 5) {
+            playTone('win');
+            addGlobalGamePoints(50);
+            showToast(state.game.playerMode === 2 ? '🏆 PLAYER 1 MENANG PUZZLE! (+50 Poin)' : '🏆 Puzzle Tersusun Sempurna! (+50 Poin)', '🧩');
+          }
+        } else {
+          gameSession.p2Built.push(stepObj);
+          gameSession.p2Pool = gameSession.p2Pool.filter(s => s.step !== stepId);
+          if (gameSession.p2Built.length === 5) {
+            playTone('win');
+            showToast('🏆 PLAYER 2 MENANG PUZZLE!', '🧩');
+          }
+        }
+        renderPuzzleBoard();
+      } else {
+        playTone('wrong');
+        showToast(`Player ${pNum}: Urutan salah! Cari langkah ke-${expectedStep}.`, '⚠️');
+      }
+    }
+
+    /* --- MINI-GAME 4: PILAH KATEGORI (TRASH TO TREASURE SORT) --- */
+    function startSortGame() {
+      const shuffled = [...SORT_ITEMS].sort(() => Math.random() - 0.5).slice(0, 8);
+      gameSession = {
+        items: shuffled,
+        index: 0,
+        p1Score: 0,
+        p2Score: 0,
+        locked: false
+      };
+      renderSortRound();
+    }
+
+    function renderSortRound() {
+      const stage = document.getElementById('game-stage');
+      const is2P = state.game.playerMode === 2;
+
+      if (gameSession.index >= gameSession.items.length) {
+        playTone('win');
+        renderGameOverBanner('🗂️ Pilah Kategori Selesai!', gameSession.p1Score, gameSession.p2Score, 'startSortGame()');
+        return;
+      }
+
+      const currentItem = gameSession.items[gameSession.index];
+      const categories = [
+        { name: 'Imperative Verb', label: '📣 Imperative Verb (Kata Perintah)', bg: 'rose' },
+        { name: 'Sequence Connector', label: '🪧 Sequence Connector (Urutan)', bg: 'amber' },
+        { name: 'Used Material', label: '♻️ Used Material (Bahan Bekas)', bg: 'emerald' }
+      ];
+
+      const renderCatBtns = (player) => categories.map(c => `
+        <button onclick="answerSort(${player}, '${c.name}')" class="w-full p-3.5 rounded-2xl bg-${c.bg}-100 hover:bg-${c.bg}-200 border-2 border-${c.bg}-400 font-display font-bold text-sm sm:text-base text-slate-800 transition active:scale-95">
+          ${c.label}
+        </button>
+      `).join('');
+
+      if (!is2P) {
+        stage.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-5 animate-pop text-center">
+            <div class="flex justify-between bg-eco-mint px-5 py-3 rounded-2xl font-bold text-eco-dark">
+              <span>Kata ${gameSession.index + 1} / ${gameSession.items.length}</span>
+              <span class="text-eco-primary">Skor: ${gameSession.p1Score}</span>
+            </div>
+            <div class="bg-eco-dark text-white p-7 rounded-3xl shadow-lg">
+              <span class="text-xs uppercase text-eco-sun font-bold">Kelompokkan Kata Ini ke Kategori yang Tepat:</span>
+              <h3 class="text-3xl sm:text-4xl font-display font-bold mt-2">“${currentItem.word}”</h3>
+            </div>
+            <div class="space-y-3">
+              ${renderCatBtns(1)}
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="space-y-4 animate-pop">
+            <div class="bg-eco-dark text-white p-4 rounded-2xl text-center">
+              <span class="text-xs text-eco-sun font-bold">KATA ${gameSession.index + 1} / ${gameSession.items.length}</span>
+              <h3 class="text-2xl sm:text-3xl font-display font-bold">“${currentItem.word}”</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-3xl bg-sky-50 border-4 border-sky-500 p-4 space-y-2.5">
+                <div class="flex justify-between bg-sky-600 text-white px-4 py-2 rounded-xl font-display font-bold">
+                  <span>🔵 PLAYER 1</span>
+                  <span>${gameSession.p1Score} pts</span>
+                </div>
+                ${renderCatBtns(1)}
+              </div>
+              <div class="rounded-3xl bg-amber-50 border-4 border-amber-500 p-4 space-y-2.5">
+                <div class="flex justify-between bg-amber-600 text-white px-4 py-2 rounded-xl font-display font-bold">
+                  <span>🟠 PLAYER 2</span>
+                  <span>${gameSession.p2Score} pts</span>
+                </div>
+                ${renderCatBtns(2)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerSort(player, catName) {
+      if (gameSession.locked) return;
+      const currentItem = gameSession.items[gameSession.index];
+      if (catName === currentItem.category) {
+        gameSession.locked = true;
+        playTone('correct');
+        if (player === 1) {
+          gameSession.p1Score += 15;
+          addGlobalGamePoints(15);
+        } else {
+          gameSession.p2Score += 15;
+        }
+        showToast(`Player ${player} benar! "${currentItem.word}" = ${catName}`, '🗂️');
+        setTimeout(() => {
+          gameSession.index++;
+          gameSession.locked = false;
+          renderSortRound();
+        }, 600);
+      } else {
+        playTone('wrong');
+        showToast(`Player ${player} salah kategori!`, '❌');
+      }
+    }
+
+    function renderGameOverBanner(title, p1, p2, restartCall) {
+      const stage = document.getElementById('game-stage');
+      const is2P = state.game.playerMode === 2;
+      let winnerText = `Skor Akhir Kamu: ${p1} Poin`;
+      if (is2P) {
+        if (p1 > p2) winnerText = `🏆 Pemenang: PLAYER 1 (${p1} vs ${p2})`;
+        else if (p2 > p1) winnerText = `🏆 Pemenang: PLAYER 2 (${p2} vs ${p1})`;
+        else winnerText = `🤝 Hasil Seri! (${p1} vs ${p2})`;
+      }
+
+      stage.innerHTML = `
+        <div class="py-10 text-center space-y-5 animate-pop">
+          <div class="text-6xl">🏆</div>
+          <h3 class="text-3xl font-display font-bold text-eco-dark">${title}</h3>
+          <p class="text-xl font-display font-bold text-eco-primary bg-eco-mint inline-block px-6 py-3 rounded-2xl border-2 border-emerald-300">
+            ${winnerText}
+          </p>
+          <div>
+            <button onclick="${restartCall}" class="px-7 py-3.5 rounded-2xl bg-eco-primary hover:bg-eco-dark text-white font-display font-bold text-lg btn-3d">
+              🔄 Mainkan Lagi
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT + PEMBAHASAN)
+       ========================================================================= */
+    const MC_QUESTIONS = [
+      {
+        q: 'What is the main definition of "upcycling" based on the lesson?',
+        options: [
+          'Burning unwanted plastic waste in the backyard',
+          'Transforming used or unwanted materials into new products with higher value',
+          'Buying brand new plastic products every week',
+          'Throwing old clothes and bottles into the river'
+        ],
+        ans: 1,
+        explanation: 'Upcycling adalah proses mengubah barang bekas/tidak terpakai menjadi produk baru dengan nilai atau kegunaan yang lebih tinggi.'
+      },
+      {
+        q: 'Which of the following is NOT mentioned as a reason in "Why Upcycle?"?',
+        options: [
+          'Reduce waste',
+          'Save resources',
+          'Increase pollution',
+          'Protect the environment'
+        ],
+        ans: 2,
+        explanation: 'Empat alasan utama upcycling adalah: Reduce waste, Save resources, Be creative, dan Protect the environment.'
+      },
+      {
+        q: 'Look at the transformation: "Old T-shirt / Denim ➡️ ...". What useful new product can we make?',
+        options: [
+          'Decorative Lamp',
+          'Glass Jar',
+          'Tote Bag',
+          'Tin Can'
+        ],
+        ans: 2,
+        explanation: 'Kaos bekas atau celana jeans bekas (Old T-shirt/Denim) dapat diubah menjadi tas belanja (Tote Bag).'
+      },
+      {
+        q: 'What used material is transformed into a "Desk Organizer"?',
+        options: [
+          'Cardboard Box',
+          'Plastic Bottle',
+          'Glass Jar',
+          'Tin Can'
+        ],
+        ans: 0,
+        explanation: 'Cardboard Box (kardus bekas) dapat dikreasikan menjadi Desk Organizer (organizer meja).'
+      },
+      {
+        q: 'What is the Indonesian meaning of the vocabulary word "sustainable"?',
+        options: [
+          'Berbahaya',
+          'Berkelanjutan',
+          'Sementara',
+          'Mengotori'
+        ],
+        ans: 1,
+        explanation: 'Dalam English Toolkit, "sustainable" berarti berkelanjutan (ramah lingkungan jangka panjang).'
+      },
+      {
+        q: 'Identify the Imperative Verb in this sentence: "Mark and cut the plastic bottle carefully."',
+        options: [
+          'Plastic',
+          'Bottle',
+          'Carefully',
+          'Cut'
+        ],
+        ans: 3,
+        explanation: 'Kata kerja perintah (Imperative Verb) dalam kalimat tersebut adalah "Mark" dan "Cut".'
+      },
+      {
+        q: 'Which word is a Sequence Connector used to show the order of steps?',
+        options: [
+          'After that',
+          'Decorate',
+          'Useful',
+          'Scissors'
+        ],
+        ans: 0,
+        explanation: 'Sequence Connectors meliputi: First, Next, Then, After that, dan Finally.'
+      },
+      {
+        q: 'In "How to Make a Bottle Planter", what should you do right after cleaning and drying the bottle?',
+        options: [
+          'Add soil and a small plant',
+          'Mark and cut carefully',
+          'Hang the planter immediately',
+          'Throw away the bottle'
+        ],
+        ans: 1,
+        explanation: 'Langkah 1: Clean and dry the bottle. Langkah 2: Mark and cut carefully.'
+      },
+      {
+        q: 'Why do we need to make drainage holes in Step 3 of making a bottle planter?',
+        options: [
+          'To let excess water flow out so the plant roots stay healthy',
+          'To make the bottle heavier',
+          'To put pencils inside the bottle',
+          'To cut the bottle in half'
+        ],
+        ans: 0,
+        explanation: 'Lubang drainase (drainage holes) berfungsi mengalirkan kelebihan air siraman agar tanaman tidak membusuk.'
+      },
+      {
+        q: 'What safety instruction is emphasized when cutting a plastic bottle?',
+        options: [
+          'Cut in a dark room',
+          'Ask an adult for help when cutting',
+          'Use broken glass instead of scissors',
+          'Run while holding scissors'
+        ],
+        ans: 1,
+        explanation: 'Sesuai peringatan keselamatan pada infografik: "Ask an adult for help when cutting."'
+      }
+    ];
+
+    const FILL_QUESTIONS = [
+      {
+        prefix: '1. Turn Trash into ',
+        suffix: '! (Ubah barang bekas menjadi karya bernilai)',
+        answers: ['treasure'],
+        hint: 'Kata yang berarti "harta karun / karya bernilai" pada slogan utama.'
+      },
+      {
+        prefix: '2. A used Tin Can can be upcycled into a ',
+        suffix: ' Holder.',
+        answers: ['pencil', 'pen'],
+        hint: 'Tempat menyimpan alat tulis (Tempat Pensil).'
+      },
+      {
+        prefix: '3. ',
+        suffix: ', clean the bottle. Next, cut it carefully. Finally, add a plant.',
+        answers: ['first'],
+        hint: 'Sequence connector untuk langkah paling awal (Pertama).'
+      },
+      {
+        prefix: '4. In English Toolkit, the verb "',
+        suffix: '" means "menghias" in Indonesian.',
+        answers: ['decorate'],
+        hint: 'Kata kerja perintah untuk mempercantik pot/karya.'
+      },
+      {
+        prefix: '5. A used Glass Jar can be transformed into a Decorative ',
+        suffix: '.',
+        answers: ['lamp'],
+        hint: 'Produk penerangan hias (Lampu Hias).'
+      }
+    ];
+
+    function renderQuizQuestions() {
+      const mcContainer = document.getElementById('mc-questions-container');
+      mcContainer.innerHTML = MC_QUESTIONS.map((item, qIdx) => `
+        <div id="mc-box-${qIdx}" class="p-4 sm:p-5 rounded-2xl bg-eco-cream border-2 border-emerald-100 space-y-3">
+          <p class="font-bold text-base sm:text-lg text-eco-dark">
+            <span class="inline-block w-7 h-7 rounded-lg bg-eco-dark text-white text-center text-sm leading-7 mr-1.5">${qIdx + 1}</span>
+            ${item.q}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="cursor-pointer flex items-center gap-3 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-eco-primary transition">
+                <input type="radio" name="mc_q_${qIdx}" value="${oIdx}" onchange="playTone('click')" class="w-5 h-5 accent-eco-primary" />
+                <span class="text-sm sm:text-base font-semibold text-slate-700">
+                  <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                </span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mc-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+        </div>
+      `).join('');
+
+      const fillContainer = document.getElementById('fill-questions-container');
+      fillContainer.innerHTML = FILL_QUESTIONS.map((item, fIdx) => `
+        <div id="fill-box-${fIdx}" class="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-eco-dark">
+            <span>${item.prefix}</span>
+            <input
+              type="text"
+              id="fill-input-${fIdx}"
+              placeholder="..."
+              class="w-36 sm:w-44 px-3 py-1.5 rounded-xl border-2 border-amber-400 bg-white text-center font-display font-bold text-eco-primary focus:outline-none focus:border-eco-dark"
+            />
+            <span>${item.suffix}</span>
+          </div>
+          <p class="text-xs text-slate-500">💡 Petunjuk: ${item.hint}</p>
+          <div id="fill-exp-${fIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function submitQuiz() {
+      let mcCorrect = 0;
+      let unansweredCount = 0;
+
+      MC_QUESTIONS.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mc_q_${idx}"]:checked`);
+        if (!selected) unansweredCount++;
+      });
+
+      FILL_QUESTIONS.forEach((_, idx) => {
+        const val = document.getElementById(`fill-input-${idx}`).value.trim();
+        if (!val) unansweredCount++;
+      });
+
+      if (unansweredCount > 0) {
+        playTone('wrong');
+        showToast(`Masih ada ${unansweredCount} soal yang belum diisi! Lengkapi dulu ya.`, '⚠️');
+        return;
+      }
+
+      // Grade Multiple Choice
+      MC_QUESTIONS.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mc_q_${idx}"]:checked`);
+        const chosenVal = parseInt(selected.value, 10);
+        const expEl = document.getElementById(`mc-exp-${idx}`);
+        const boxEl = document.getElementById(`mc-box-${idx}`);
+        expEl.classList.remove('hidden');
+
+        if (chosenVal === item.ans) {
+          mcCorrect++;
+          boxEl.className = 'p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-3';
+          expEl.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900';
+          expEl.innerHTML = `✅ <strong>Benar!</strong> ${item.explanation}`;
+        } else {
+          boxEl.className = 'p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-400 space-y-3';
+          expEl.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 text-rose-900';
+          expEl.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}. ${item.options[item.ans]}</strong>. (${item.explanation})`;
+        }
+      });
+
+      // Grade Fill in the Blanks
+      let fillCorrect = 0;
+      FILL_QUESTIONS.forEach((item, idx) => {
+        const userAns = document.getElementById(`fill-input-${idx}`).value.trim().toLowerCase();
+        const expEl = document.getElementById(`fill-exp-${idx}`);
+        const boxEl = document.getElementById(`fill-box-${idx}`);
+        expEl.classList.remove('hidden');
+
+        if (item.answers.includes(userAns)) {
+          fillCorrect++;
+          boxEl.className = 'p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-2.5';
+          expEl.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900';
+          expEl.innerHTML = `✅ <strong>Tepat Sekali!</strong> Jawaban: <strong>${item.answers[0]}</strong>`;
+        } else {
+          boxEl.className = 'p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-400 space-y-2.5';
+          expEl.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 text-rose-900';
+          expEl.innerHTML = `❌ <strong>Belum Tepat.</strong> Jawaban yang benar adalah: <strong>${item.answers[0]}</strong>`;
+        }
+      });
+
+      // Total Score out of 100 (10 MC * 6 pts = 60, 5 Fill * 8 pts = 40 -> Total 100)
+      const finalScore = (mcCorrect * 6) + (fillCorrect * 8);
+      state.quizScore = finalScore;
+      document.getElementById('cert-quiz-score').textContent = `${finalScore} / 100`;
+
+      document.getElementById('score-mc-display').textContent = `${mcCorrect}/10`;
+      document.getElementById('score-fill-display').textContent = `${fillCorrect}/5`;
+      document.getElementById('score-total-display').textContent = finalScore;
+
+      const statusBadge = document.getElementById('quiz-status-badge');
+      const feedbackMsg = document.getElementById('quiz-feedback-msg');
+      if (finalScore >= 75) {
+        playTone('win');
+        statusBadge.textContent = 'LULUS / TUNTAS 🌟';
+        statusBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-eco-primary uppercase mb-1';
+        feedbackMsg.textContent = `Luar biasa, ${state.student.name}! Kamu menguasai materi Upcycling Used Materials dengan sangat baik.`;
+      } else {
+        playTone('correct');
+        statusBadge.textContent = 'PERLU PENGAYAAN 📚';
+        statusBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 uppercase mb-1';
+        feedbackMsg.textContent = `Tetap semangat, ${state.student.name}! Pelajari kembali pembahasan di bawah dan coba ulangi latihan.`;
+      }
+
+      const resultPanel = document.getElementById('quiz-result-panel');
+      resultPanel.classList.remove('hidden');
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      playTone('click');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      renderQuizQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       7. REFLECTION LOGIC
+       ========================================================================= */
+    function selectRefRating(rating) {
+      playTone('click');
+      state.reflection.rating = rating;
+      document.querySelectorAll('.ref-rate-btn').forEach(btn => {
+        if (btn.textContent.includes(rating.split(' ')[0])) {
+          btn.className = 'ref-rate-btn p-3 rounded-2xl border-2 border-eco-primary bg-eco-mint text-center shadow transition';
+        } else {
+          btn.className = 'ref-rate-btn p-3 rounded-2xl border-2 border-emerald-200 bg-eco-cream hover:bg-eco-mint text-center transition';
+        }
+      });
+      updateReflectionCard();
+    }
+
+    function selectRefMaterial(mat) {
+      playTone('click');
+      state.reflection.material = mat;
+      document.querySelectorAll('.ref-mat-btn').forEach(btn => {
+        if (mat.toLowerCase().includes(btn.textContent.trim().slice(2).trim().toLowerCase().split('/')[0])) {
+          btn.className = 'ref-mat-btn p-3 rounded-2xl border-2 border-eco-primary bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark shadow transition';
+        } else {
+          btn.className = 'ref-mat-btn p-3 rounded-2xl border-2 border-emerald-200 bg-white hover:bg-eco-mint text-left text-xs sm:text-sm font-bold text-eco-dark transition';
+        }
+      });
+      updateReflectionCard();
+    }
+
+    function updateReflectionCard() {
+      const ideaInput = document.getElementById('ref-product-idea').value.trim();
+      const commitmentInput = document.getElementById('ref-commitment').value;
+      const notesInput = document.getElementById('ref-notes').value.trim();
+
+      document.getElementById('cert-name').textContent = state.student.name || '-';
+      document.getElementById('cert-absen').textContent = state.student.absen || '-';
+      document.getElementById('cert-rating').textContent = state.reflection.rating;
+      document.getElementById('cert-material').textContent = state.reflection.material;
+      document.getElementById('cert-idea').textContent = ideaInput || 'Hanging Planter';
+      document.getElementById('cert-commitment').textContent = commitmentInput;
+      document.getElementById('cert-notes').textContent = notesInput
+        ? `“${notesInput}”`
+        : '“Belajar Bahasa Inggris tentang upcycling sangat seru dan bermanfaat!”';
+    }
+
+    function saveReflection() {
+      playTone('win');
+      updateReflectionCard();
+      showToast('Kartu Refleksi & Komitmen berhasil disimpan!', '🌟');
+    }
+
+    /* =========================================================================
+       8. INITIALIZATION ON PAGE LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMateriComponents();
+      renderQuizQuestions();
+    });
+  </script>
+</body>
+</html>
